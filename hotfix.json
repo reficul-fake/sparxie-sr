@@ -6,5 +6,13 @@
         "ifix_version": "0",
         "lua_url": "https://autopatchcn.bhsr.com/lua/BetaLive/output_15242148_d40f856defc0_0544eb5f2157fd",
         "lua_version": ""
+    },
+    "CNBETAWin4.3.52": {
+        "asset_bundle_url": "https://autopatchcn.bhsr.com/asb/BetaLive/output_15305566_fea016d35145_1d54f05ba4f8cc",
+        "ex_resource_url": "https://autopatchcn.bhsr.com/design_data/BetaLive/output_15318724_a7af31327e74_af7fb88f8f214b",
+        "ifix_url": "https://autopatchcn.bhsr.com/ifix/BetaLive/output_15265964_799df4f0ecef_13be82c95e5b18",
+        "ifix_version": "0",
+        "lua_url": "https://autopatchcn.bhsr.com/lua/BetaLive/output_15305751_09783637ccc4_646839d011e8d7",
+        "lua_version": ""
     }
 }

@@ -2714,6 +2714,23 @@
     },
     {
       "Level": 80,
+      "StageID": 314052,
+      "MonsterList": [
+        [
+          4012020,
+          4012030,
+          4013010,
+          4012030,
+          4012020
+        ],
+        [
+          4023020,
+          4023010
+        ]
+      ]
+    },
+    {
+      "Level": 80,
       "StageID": 314060,
       "MonsterList": [
         [
@@ -2932,6 +2949,16 @@
     {
       "Level": 80,
       "StageID": 314141,
+      "MonsterList": [
+        [
+          4033010,
+          4033020
+        ]
+      ]
+    },
+    {
+      "Level": 80,
+      "StageID": 314142,
       "MonsterList": [
         [
           4033010,
@@ -3165,6 +3192,23 @@
           4012010,
           4013010,
           4012010
+        ]
+      ]
+    },
+    {
+      "Level": 80,
+      "StageID": 315100,
+      "MonsterList": [
+        [
+          5023020,
+          5023020
+        ],
+        [
+          5012020,
+          5013011,
+          5012020,
+          5013010,
+          5012020
         ]
       ]
     },
@@ -333775,6 +333819,9013 @@
           8002050,
           1012010,
           1012030
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 47,
+      "MonsterList": [
+        [
+          8001010,
+          1022020,
+          1022020,
+          1022020,
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 48,
+      "MonsterList": [
+        [
+          8001010,
+          8003020,
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 49,
+      "MonsterList": [
+        [
+          1012010,
+          1003011,
+          1012010,
+          1002050
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 50,
+      "MonsterList": [
+        [
+          1003010,
+          1003011
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 51,
+      "MonsterList": [
+        [
+          1002041,
+          1002050,
+          1002050,
+          1002041
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 52,
+      "MonsterList": [
+        [
+          1002041,
+          1002041,
+          1002050,
+          1002041
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 53,
+      "MonsterList": [
+        [
+          1002041,
+          1002050,
+          1002050,
+          1002050
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 54,
+      "MonsterList": [
+        [
+          1002041,
+          1004020,
+          1002041
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 55,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 56,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 57,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 42,
+      "StageID": 58,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 45,
+      "StageID": 59,
+      "MonsterList": [
+        [
+          1014010
+        ]
+      ]
+    },
+    {
+      "Level": 45,
+      "StageID": 60,
+      "MonsterList": [
+        [
+          1004010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 61,
+      "MonsterList": [
+        [
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 62,
+      "MonsterList": [
+        [
+          1002050
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 63,
+      "MonsterList": [
+        [
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 64,
+      "MonsterList": [
+        [
+          1004020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 65,
+      "MonsterList": [
+        [
+          1002011,
+          1004010,
+          1002012
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 66,
+      "MonsterList": [
+        [
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 67,
+      "MonsterList": [
+        [
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 68,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 69,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 70,
+      "MonsterList": [
+        [
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 71,
+      "MonsterList": [
+        [
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 72,
+      "MonsterList": [
+        [
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 73,
+      "MonsterList": [
+        [
+          8001020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 74,
+      "MonsterList": [
+        [
+          8003010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 75,
+      "MonsterList": [
+        [
+          8003020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 76,
+      "MonsterList": [
+        [
+          1023010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 77,
+      "MonsterList": [
+        [
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 78,
+      "MonsterList": [
+        [
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 79,
+      "MonsterList": [
+        [
+          1014010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 80,
+      "MonsterList": [
+        [
+          1023020
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 81,
+      "MonsterList": [
+        [
+          1004030
+        ]
+      ]
+    },
+    {
+      "Level": 8,
+      "StageID": 94,
+      "MonsterList": [
+        [
+          8001010,
+          8001020
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 95,
+      "MonsterList": [
+        [
+          1022020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 8,
+      "StageID": 96,
+      "MonsterList": [
+        [
+          8001010,
+          8001020,
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 97,
+      "MonsterList": [
+        [
+          8001010,
+          1022020,
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 98,
+      "MonsterList": [
+        [
+          8001010,
+          1022020,
+          1022020,
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 11,
+      "StageID": 99,
+      "MonsterList": [
+        [
+          1022020,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 1,
+      "StageID": 100,
+      "MonsterList": [
+        [
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 11,
+      "StageID": 117,
+      "MonsterList": [
+        [
+          8003040
+        ],
+        [
+          8003040
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 130,
+      "MonsterList": [
+        [
+          1002040,
+          1012010,
+          1012010,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 131,
+      "MonsterList": [
+        [
+          8001010,
+          1022020,
+          1012020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 132,
+      "MonsterList": [
+        [
+          8001020,
+          1022010,
+          1012010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 133,
+      "MonsterList": [
+        [
+          1012010,
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 134,
+      "MonsterList": [
+        [
+          1002050,
+          1012030,
+          1012030,
+          1002050
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 135,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 136,
+      "MonsterList": [
+        [
+          1012030,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 137,
+      "MonsterList": [
+        [
+          1012020,
+          1002020,
+          1012010,
+          1002020,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 138,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 139,
+      "MonsterList": [
+        [
+          1022020,
+          1023010,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 140,
+      "MonsterList": [
+        [
+          1014010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 141,
+      "MonsterList": [
+        [
+          1004010
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 166,
+      "MonsterList": [
+        [
+          1003011
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 167,
+      "MonsterList": [
+        [
+          1013011
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 168,
+      "MonsterList": [
+        [
+          1013021
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 169,
+      "MonsterList": [
+        [
+          1023011
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 170,
+      "MonsterList": [
+        [
+          1023021
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 171,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 172,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 173,
+      "MonsterList": [
+        [
+          8003031
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 174,
+      "MonsterList": [
+        [
+          8003041
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 175,
+      "MonsterList": [
+        [
+          8013011
+        ]
+      ]
+    },
+    {
+      "Level": 87,
+      "StageID": 176,
+      "MonsterList": [
+        [
+          8003051
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 177,
+      "MonsterList": [
+        [
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 178,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 179,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 180,
+      "MonsterList": [
+        [
+          1023010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 181,
+      "MonsterList": [
+        [
+          1023020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 182,
+      "MonsterList": [
+        [
+          8003010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 183,
+      "MonsterList": [
+        [
+          8003020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 184,
+      "MonsterList": [
+        [
+          8003030
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 185,
+      "MonsterList": [
+        [
+          8003040
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 186,
+      "MonsterList": [
+        [
+          8013010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 187,
+      "MonsterList": [
+        [
+          8003050
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 188,
+      "MonsterList": [
+        [
+          100301003
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 189,
+      "MonsterList": [
+        [
+          100202006,
+          101301007,
+          100202006
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 190,
+      "MonsterList": [
+        [
+          100202006,
+          801301002,
+          100202006
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1001,
+      "MonsterList": [
+        [
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1002,
+      "MonsterList": [
+        [
+          1002050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1003,
+      "MonsterList": [
+        [
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1004,
+      "MonsterList": [
+        [
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1005,
+      "MonsterList": [
+        [
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1006,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1007,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1008,
+      "MonsterList": [
+        [
+          1004020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1009,
+      "MonsterList": [
+        [
+          1014010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1010,
+      "MonsterList": [
+        [
+          1012040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1011,
+      "MonsterList": [
+        [
+          1004030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1012,
+      "MonsterList": [
+        [
+          1004010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1013,
+      "MonsterList": [
+        [
+          1002011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1014,
+      "MonsterList": [
+        [
+          1002012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1015,
+      "MonsterList": [
+        [
+          8001020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1016,
+      "MonsterList": [
+        [
+          8001010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1017,
+      "MonsterList": [
+        [
+          8003010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1018,
+      "MonsterList": [
+        [
+          8003020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1019,
+      "MonsterList": [
+        [
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1020,
+      "MonsterList": [
+        [
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1021,
+      "MonsterList": [
+        [
+          1023010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1022,
+      "MonsterList": [
+        [
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1023,
+      "MonsterList": [
+        [
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1024,
+      "MonsterList": [
+        [
+          1023020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1025,
+      "MonsterList": [
+        [
+          8011010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1026,
+      "MonsterList": [
+        [
+          8011020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1027,
+      "MonsterList": [
+        [
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1028,
+      "MonsterList": [
+        [
+          8012020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1029,
+      "MonsterList": [
+        [
+          8013010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1030,
+      "MonsterList": [
+        [
+          1005012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1031,
+      "MonsterList": [
+        [
+          1002017
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1032,
+      "MonsterList": [
+        [
+          1002018
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1033,
+      "MonsterList": [
+        [
+          8015010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1034,
+      "MonsterList": [
+        [
+          8013141
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1035,
+      "MonsterList": [
+        [
+          8012140
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1036,
+      "MonsterList": [
+        [
+          8012142
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1037,
+      "MonsterList": [
+        [
+          8012030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1038,
+      "MonsterList": [
+        [
+          8002010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1039,
+      "MonsterList": [
+        [
+          1002030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1040,
+      "MonsterList": [
+        [
+          8003030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1041,
+      "MonsterList": [
+        [
+          8002040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1042,
+      "MonsterList": [
+        [
+          8001030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1043,
+      "MonsterList": [
+        [
+          8003050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1044,
+      "MonsterList": [
+        [
+          1004011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1045,
+      "MonsterList": [
+        [
+          1014011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1046,
+      "MonsterList": [
+        [
+          8003040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1047,
+      "MonsterList": [
+        [
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1048,
+      "MonsterList": [
+        [
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1049,
+      "MonsterList": [
+        [
+          2004010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1050,
+      "MonsterList": [
+        [
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1051,
+      "MonsterList": [
+        [
+          2002010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1052,
+      "MonsterList": [
+        [
+          2023010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1053,
+      "MonsterList": [
+        [
+          2013010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1054,
+      "MonsterList": [
+        [
+          8002050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1055,
+      "MonsterList": [
+        [
+          8002060
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1056,
+      "MonsterList": [
+        [
+          8002080
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1057,
+      "MonsterList": [
+        [
+          8002070
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1058,
+      "MonsterList": [
+        [
+          1004022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1059,
+      "MonsterList": [
+        [
+          2004011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1060,
+      "MonsterList": [
+        [
+          2012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1061,
+      "MonsterList": [
+        [
+          2011010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1062,
+      "MonsterList": [
+        [
+          2011020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1063,
+      "MonsterList": [
+        [
+          1013013,
+          1013023
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1064,
+      "MonsterList": [
+        [
+          8002050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1065,
+      "MonsterList": [
+        [
+          8002060
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1066,
+      "MonsterList": [
+        [
+          8002070
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1067,
+      "MonsterList": [
+        [
+          8002080
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1068,
+      "MonsterList": [
+        [
+          1003011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1069,
+      "MonsterList": [
+        [
+          1013011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1070,
+      "MonsterList": [
+        [
+          1013021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1071,
+      "MonsterList": [
+        [
+          1023011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1072,
+      "MonsterList": [
+        [
+          1023021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1073,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1074,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1075,
+      "MonsterList": [
+        [
+          8003031
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1076,
+      "MonsterList": [
+        [
+          8003041
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1077,
+      "MonsterList": [
+        [
+          8013011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1078,
+      "MonsterList": [
+        [
+          8003051
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1079,
+      "MonsterList": [
+        [
+          2022020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1080,
+      "MonsterList": [
+        [
+          2024010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1081,
+      "MonsterList": [
+        [
+          2022070
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1082,
+      "MonsterList": [
+        [
+          2022080
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1083,
+      "MonsterList": [
+        [
+          2022090
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1084,
+      "MonsterList": [
+        [
+          2022100
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1085,
+      "MonsterList": [
+        [
+          2024011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1086,
+      "MonsterList": [
+        [
+          2022071
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1087,
+      "MonsterList": [
+        [
+          2022081
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1088,
+      "MonsterList": [
+        [
+          2022091
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1089,
+      "MonsterList": [
+        [
+          2022101
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1090,
+      "MonsterList": [
+        [
+          2004020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1091,
+      "MonsterList": [
+        [
+          2002020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1092,
+      "MonsterList": [
+        [
+          2002021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1093,
+      "MonsterList": [
+        [
+          8015020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1094,
+      "MonsterList": [
+        [
+          8012200
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1095,
+      "MonsterList": [
+        [
+          8012201
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1096,
+      "MonsterList": [
+        [
+          8012210
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1097,
+      "MonsterList": [
+        [
+          8012211
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1098,
+      "MonsterList": [
+        [
+          8015021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1099,
+      "MonsterList": [
+        [
+          2022040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1100,
+      "MonsterList": [
+        [
+          2022050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1101,
+      "MonsterList": [
+        [
+          2023020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1102,
+      "MonsterList": [
+        [
+          2023030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1103,
+      "MonsterList": [
+        [
+          2022060
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1104,
+      "MonsterList": [
+        [
+          1004012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1105,
+      "MonsterList": [
+        [
+          1014012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1106,
+      "MonsterList": [
+        [
+          1004023
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1107,
+      "MonsterList": [
+        [
+          2004012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1108,
+      "MonsterList": [
+        [
+          1013014,
+          1013024
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1109,
+      "MonsterList": [
+        [
+          8024010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1110,
+      "MonsterList": [
+        [
+          8022010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1111,
+      "MonsterList": [
+        [
+          8022020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1112,
+      "MonsterList": [
+        [
+          8032010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1113,
+      "MonsterList": [
+        [
+          8032020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1114,
+      "MonsterList": [
+        [
+          8033010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1115,
+      "MonsterList": [
+        [
+          2002030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1116,
+      "MonsterList": [
+        [
+          2022110
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1117,
+      "MonsterList": [
+        [
+          2004021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1118,
+      "MonsterList": [
+        [
+          200202001
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1119,
+      "MonsterList": [
+        [
+          200202101
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1120,
+      "MonsterList": [
+        [
+          2023011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1121,
+      "MonsterList": [
+        [
+          2013011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1122,
+      "MonsterList": [
+        [
+          2013020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1123,
+      "MonsterList": [
+        [
+          3024010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1124,
+      "MonsterList": [
+        [
+          3021020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1125,
+      "MonsterList": [
+        [
+          3021030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1126,
+      "MonsterList": [
+        [
+          3021040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1127,
+      "MonsterList": [
+        [
+          2023021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1128,
+      "MonsterList": [
+        [
+          2023031
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1129,
+      "MonsterList": [
+        [
+          8024011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1130,
+      "MonsterList": [
+        [
+          3002030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1131,
+      "MonsterList": [
+        [
+          2013021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1132,
+      "MonsterList": [
+        [
+          2002032
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1133,
+      "MonsterList": [
+        [
+          8033011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1134,
+      "MonsterList": [
+        [
+          3002010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1135,
+      "MonsterList": [
+        [
+          3014020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1136,
+      "MonsterList": [
+        [
+          3012030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1137,
+      "MonsterList": [
+        [
+          3012031
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1138,
+      "MonsterList": [
+        [
+          2024012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1139,
+      "MonsterList": [
+        [
+          8025010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1140,
+      "MonsterList": [
+        [
+          1004025,
+          1004032
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1141,
+      "MonsterList": [
+        [
+          1004013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1142,
+      "MonsterList": [
+        [
+          1005013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1143,
+      "MonsterList": [
+        [
+          1004024
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1144,
+      "MonsterList": [
+        [
+          2004023
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1145,
+      "MonsterList": [
+        [
+          2024013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1146,
+      "MonsterList": [
+        [
+          2004013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1147,
+      "MonsterList": [
+        [
+          2004022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1148,
+      "MonsterList": [
+        [
+          3024011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1149,
+      "MonsterList": [
+        [
+          8022030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1150,
+      "MonsterList": [
+        [
+          8034010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1151,
+      "MonsterList": [
+        [
+          8032030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1152,
+      "MonsterList": [
+        [
+          3001020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1153,
+      "MonsterList": [
+        [
+          3012020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1154,
+      "MonsterList": [
+        [
+          3001010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1155,
+      "MonsterList": [
+        [
+          3002050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1156,
+      "MonsterList": [
+        [
+          3002010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1157,
+      "MonsterList": [
+        [
+          3011010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1158,
+      "MonsterList": [
+        [
+          3003020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1159,
+      "MonsterList": [
+        [
+          3003010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1160,
+      "MonsterList": [
+        [
+          3024020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1161,
+      "MonsterList": [
+        [
+          3002040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1162,
+      "MonsterList": [
+        [
+          3012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1163,
+      "MonsterList": [
+        [
+          3013010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1164,
+      "MonsterList": [
+        [
+          3014022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1165,
+      "MonsterList": [
+        [
+          3003012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1166,
+      "MonsterList": [
+        [
+          3003022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1167,
+      "MonsterList": [
+        [
+          3002020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1168,
+      "MonsterList": [
+        [
+          3003030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1169,
+      "MonsterList": [
+        [
+          3003040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1170,
+      "MonsterList": [
+        [
+          3003050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1171,
+      "MonsterList": [
+        [
+          3012040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1172,
+      "MonsterList": [
+        [
+          3025012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1173,
+      "MonsterList": [
+        [
+          3022010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1174,
+      "MonsterList": [
+        [
+          3004010,
+          3003031,
+          3003041,
+          3003051
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1175,
+      "MonsterList": [
+        [
+          100401404
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1176,
+      "MonsterList": [
+        [
+          100206004
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1177,
+      "MonsterList": [
+        [
+          100206104
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1178,
+      "MonsterList": [
+        [
+          100206204
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1179,
+      "MonsterList": [
+        [
+          100206304
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1180,
+      "MonsterList": [
+        [
+          100501404
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1181,
+      "MonsterList": [
+        [
+          302401304
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1182,
+      "MonsterList": [
+        [
+          3021022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1183,
+      "MonsterList": [
+        [
+          3021032
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1184,
+      "MonsterList": [
+        [
+          3021042
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1185,
+      "MonsterList": [
+        [
+          3024023
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1186,
+      "MonsterList": [
+        [
+          8034011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1187,
+      "MonsterList": [
+        [
+          8032031
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1188,
+      "MonsterList": [
+        [
+          8032032
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1189,
+      "MonsterList": [
+        [
+          3003042
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1190,
+      "MonsterList": [
+        [
+          3003052
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1191,
+      "MonsterList": [
+        [
+          3003032
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1192,
+      "MonsterList": [
+        [
+          3004011,
+          3003053,
+          3003043,
+          3003033
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1193,
+      "MonsterList": [
+        [
+          2024021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1194,
+      "MonsterList": [
+        [
+          2004014
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1195,
+      "MonsterList": [
+        [
+          3003014
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1196,
+      "MonsterList": [
+        [
+          3013012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1197,
+      "MonsterList": [
+        [
+          8003012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1198,
+      "MonsterList": [
+        [
+          8003022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1199,
+      "MonsterList": [
+        [
+          8015012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1200,
+      "MonsterList": [
+        [
+          8012146
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1201,
+      "MonsterList": [
+        [
+          8012147
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1202,
+      "MonsterList": [
+        [
+          8013145
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1203,
+      "MonsterList": [
+        [
+          2032010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1204,
+      "MonsterList": [
+        [
+          2032020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1205,
+      "MonsterList": [
+        [
+          2033010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1206,
+      "MonsterList": [
+        [
+          2034010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1207,
+      "MonsterList": [
+        [
+          4012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1208,
+      "MonsterList": [
+        [
+          2035010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1209,
+      "MonsterList": [
+        [
+          2033020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1210,
+      "MonsterList": [
+        [
+          2032040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1211,
+      "MonsterList": [
+        [
+          2032050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1212,
+      "MonsterList": [
+        [
+          2032060
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1213,
+      "MonsterList": [
+        [
+          8034012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1214,
+      "MonsterList": [
+        [
+          8032033
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1215,
+      "MonsterList": [
+        [
+          8032034
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1216,
+      "MonsterList": [
+        [
+          8015022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1217,
+      "MonsterList": [
+        [
+          8012204
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1218,
+      "MonsterList": [
+        [
+          8012205
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1219,
+      "MonsterList": [
+        [
+          8012214
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1220,
+      "MonsterList": [
+        [
+          8012215
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1221,
+      "MonsterList": [
+        [
+          4012020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1222,
+      "MonsterList": [
+        [
+          3004020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1223,
+      "MonsterList": [
+        [
+          3002011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1224,
+      "MonsterList": [
+        [
+          3002021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1225,
+      "MonsterList": [
+        [
+          3002041
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1226,
+      "MonsterList": [
+        [
+          3003013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1227,
+      "MonsterList": [
+        [
+          4012030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1228,
+      "MonsterList": [
+        [
+          4013010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1229,
+      "MonsterList": [
+        [
+          3025013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1230,
+      "MonsterList": [
+        [
+          3022011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1231,
+      "MonsterList": [
+        [
+          4023010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1232,
+      "MonsterList": [
+        [
+          2034012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1233,
+      "MonsterList": [
+        [
+          3004021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1234,
+      "MonsterList": [
+        [
+          3002012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1235,
+      "MonsterList": [
+        [
+          3002022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1236,
+      "MonsterList": [
+        [
+          3002042
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1237,
+      "MonsterList": [
+        [
+          2004021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1238,
+      "MonsterList": [
+        [
+          4012050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1239,
+      "MonsterList": [
+        [
+          4012040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1240,
+      "MonsterList": [
+        [
+          4014020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1241,
+      "MonsterList": [
+        [
+          4014010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1242,
+      "MonsterList": [
+        [
+          8025011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1243,
+      "MonsterList": [
+        [
+          8022021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1244,
+      "MonsterList": [
+        [
+          8022031
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1245,
+      "MonsterList": [
+        [
+          4022010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1246,
+      "MonsterList": [
+        [
+          4032010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1247,
+      "MonsterList": [
+        [
+          4023020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1248,
+      "MonsterList": [
+        [
+          4034010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1249,
+      "MonsterList": [
+        [
+          4032020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1250,
+      "MonsterList": [
+        [
+          4032030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1251,
+      "MonsterList": [
+        [
+          4033010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1252,
+      "MonsterList": [
+        [
+          4014030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1253,
+      "MonsterList": [
+        [
+          4012070
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1254,
+      "MonsterList": [
+        [
+          4012071
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1255,
+      "MonsterList": [
+        [
+          4013013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1256,
+      "MonsterList": [
+        [
+          2033011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1257,
+      "MonsterList": [
+        [
+          3013013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1258,
+      "MonsterList": [
+        [
+          4014015
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1259,
+      "MonsterList": [
+        [
+          4014022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1260,
+      "MonsterList": [
+        [
+          4012062
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1261,
+      "MonsterList": [
+        [
+          3004022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1262,
+      "MonsterList": [
+        [
+          3002013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1263,
+      "MonsterList": [
+        [
+          3002023
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1264,
+      "MonsterList": [
+        [
+          3002043
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1265,
+      "MonsterList": [
+        [
+          3003016
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1266,
+      "MonsterList": [
+        [
+          2034014
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1267,
+      "MonsterList": [
+        [
+          2032011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1268,
+      "MonsterList": [
+        [
+          2032022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1269,
+      "MonsterList": [
+        [
+          4032024
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1270,
+      "MonsterList": [
+        [
+          4032040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1271,
+      "MonsterList": [
+        [
+          4032050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1272,
+      "MonsterList": [
+        [
+          4033030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1273,
+      "MonsterList": [
+        [
+          4033020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1274,
+      "MonsterList": [
+        [
+          4015011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1275,
+      "MonsterList": [
+        [
+          4012080
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1276,
+      "MonsterList": [
+        [
+          4012090
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1277,
+      "MonsterList": [
+        [
+          4012091
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1278,
+      "MonsterList": [
+        [
+          4012092
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1279,
+      "MonsterList": [
+        [
+          4012093
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1280,
+      "MonsterList": [
+        [
+          4014031
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1281,
+      "MonsterList": [
+        [
+          4012072
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1282,
+      "MonsterList": [
+        [
+          4012073
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1283,
+      "MonsterList": [
+        [
+          4034013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1284,
+      "MonsterList": [
+        [
+          4032021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1285,
+      "MonsterList": [
+        [
+          1004017
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1286,
+      "MonsterList": [
+        [
+          2004026
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1287,
+      "MonsterList": [
+        [
+          2034015
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1288,
+      "MonsterList": [
+        [
+          3004024
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1289,
+      "MonsterList": [
+        [
+          4014018
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1290,
+      "MonsterList": [
+        [
+          4014035
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1291,
+      "MonsterList": [
+        [
+          4034019
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1292,
+      "MonsterList": [
+        [
+          4052010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1293,
+      "MonsterList": [
+        [
+          4053010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1294,
+      "MonsterList": [
+        [
+          4044010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1295,
+      "MonsterList": [
+        [
+          2035012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1296,
+      "MonsterList": [
+        [
+          2033022
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1297,
+      "MonsterList": [
+        [
+          2032042
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1298,
+      "MonsterList": [
+        [
+          2032052
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1299,
+      "MonsterList": [
+        [
+          2032062
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1300,
+      "MonsterList": [
+        [
+          4062010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1301,
+      "MonsterList": [
+        [
+          4062020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1302,
+      "MonsterList": [
+        [
+          4063010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1303,
+      "MonsterList": [
+        [
+          4064010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1304,
+      "MonsterList": [
+        [
+          4014036
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1305,
+      "MonsterList": [
+        [
+          4012076
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1306,
+      "MonsterList": [
+        [
+          4012077
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1307,
+      "MonsterList": [
+        [
+          4052020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1308,
+      "MonsterList": [
+        [
+          4053020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1309,
+      "MonsterList": [
+        [
+          4035010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1310,
+      "MonsterList": [
+        [
+          4032060
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1311,
+      "MonsterList": [
+        [
+          4032070
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1312,
+      "MonsterList": [
+        [
+          4035020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1313,
+      "MonsterList": [
+        [
+          3024030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1314,
+      "MonsterList": [
+        [
+          5012110
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1315,
+      "MonsterList": [
+        [
+          5012030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1316,
+      "MonsterList": [
+        [
+          5012031
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1317,
+      "MonsterList": [
+        [
+          5012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1318,
+      "MonsterList": [
+        [
+          5012020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1319,
+      "MonsterList": [
+        [
+          5012040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1320,
+      "MonsterList": [
+        [
+          5012050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1321,
+      "MonsterList": [
+        [
+          5012060
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1322,
+      "MonsterList": [
+        [
+          5013010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1323,
+      "MonsterList": [
+        [
+          5013030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1324,
+      "MonsterList": [
+        [
+          5014010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1325,
+      "MonsterList": [
+        [
+          5012070
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1326,
+      "MonsterList": [
+        [
+          5012080
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1327,
+      "MonsterList": [
+        [
+          4014013
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1328,
+      "MonsterList": [
+        [
+          4014021
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1329,
+      "MonsterList": [
+        [
+          4012061
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1330,
+      "MonsterList": [
+        [
+          5012090
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1331,
+      "MonsterList": [
+        [
+          5013040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1332,
+      "MonsterList": [
+        [
+          5013050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1333,
+      "MonsterList": [
+        [
+          5013060
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1334,
+      "MonsterList": [
+        [
+          5013070
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1335,
+      "MonsterList": [
+        [
+          5013090
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1336,
+      "MonsterList": [
+        [
+          5013041
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1337,
+      "MonsterList": [
+        [
+          5013051
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1338,
+      "MonsterList": [
+        [
+          5013061
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1339,
+      "MonsterList": [
+        [
+          5013071
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1340,
+      "MonsterList": [
+        [
+          5014020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1341,
+      "MonsterList": [
+        [
+          5012120
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1342,
+      "MonsterList": [
+        [
+          4064012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1343,
+      "MonsterList": [
+        [
+          4062010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1344,
+      "MonsterList": [
+        [
+          5012100
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1345,
+      "MonsterList": [
+        [
+          5023010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1346,
+      "MonsterList": [
+        [
+          5023011
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1347,
+      "MonsterList": [
+        [
+          5023012
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1348,
+      "MonsterList": [
+        [
+          5024010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1349,
+      "MonsterList": [
+        [
+          5022010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1350,
+      "MonsterList": [
+        [
+          5014014
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1351,
+      "MonsterList": [
+        [
+          5023020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1352,
+      "MonsterList": [
+        [
+          5014030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1353,
+      "MonsterList": [
+        [
+          8015030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1354,
+      "MonsterList": [
+        [
+          8015040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1355,
+      "MonsterList": [
+        [
+          8015050
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1356,
+      "MonsterList": [
+        [
+          801503004
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1357,
+      "MonsterList": [
+        [
+          8012040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1986,
+      "MonsterList": [
+        [
+          8012040,
+          8012040,
+          8012040,
+          8012040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1987,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ],
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ],
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1988,
+      "MonsterList": [
+        [
+          5012020,
+          5012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1989,
+      "MonsterList": [
+        [
+          4052020,
+          4052020,
+          4052020,
+          4052020,
+          4052020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1990,
+      "MonsterList": [
+        [
+          4014036
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1991,
+      "MonsterList": [
+        [
+          4014030
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1992,
+      "MonsterList": [
+        [
+          4022010,
+          4022010,
+          4022010,
+          4022010,
+          4022010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1993,
+      "MonsterList": [
+        [
+          4062010,
+          4062010,
+          4062010,
+          4062010,
+          4062010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1994,
+      "MonsterList": [
+        [
+          1012020,
+          1012020,
+          1012020,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1995,
+      "MonsterList": [
+        [
+          3012040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1996,
+      "MonsterList": [
+        [
+          3002010,
+          3002010,
+          3002010,
+          3002010,
+          3002010
+        ],
+        [
+          3002010,
+          3002010,
+          3002010,
+          3002010,
+          3002010
+        ],
+        [
+          3002010,
+          3002010,
+          3002010,
+          3002010,
+          3002010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1997,
+      "MonsterList": [
+        [
+          3012010,
+          3012010,
+          3012010,
+          3012010,
+          3012010
+        ],
+        [
+          3012010,
+          3012010,
+          3012010,
+          3012010,
+          3012010
+        ],
+        [
+          3012010,
+          3012010,
+          3012010,
+          3012010,
+          3012010
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1998,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 95,
+      "StageID": 1999,
+      "MonsterList": [
+        [
+          8022010,
+          8022010,
+          8024010,
+          8022020,
+          8022010
+        ]
+      ]
+    },
+    {
+      "Level": 85,
+      "StageID": 2098,
+      "MonsterList": [
+        [
+          9002089,
+          9002303,
+          9002089
+        ]
+      ]
+    },
+    {
+      "Level": 85,
+      "StageID": 2112,
+      "MonsterList": [
+        [
+          3002030,
+          3002050,
+          3002030
+        ]
+      ]
+    },
+    {
+      "Level": 82,
+      "StageID": 2125,
+      "MonsterList": [
+        [
+          9004100
+        ]
+      ]
+    },
+    {
+      "Level": 85,
+      "StageID": 2135,
+      "MonsterList": [
+        [
+          9004100
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900009,
+      "MonsterList": [
+        [
+          1012011,
+          1012011,
+          1013010,
+          1012011,
+          1012011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900010,
+      "MonsterList": [
+        [
+          1012011,
+          1012011,
+          1013010,
+          1012011,
+          1012011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900011,
+      "MonsterList": [
+        [
+          1012030,
+          1012030,
+          1013010,
+          1012030,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900012,
+      "MonsterList": [
+        [
+          1012030,
+          1012030,
+          1013010,
+          1012030,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 32,
+      "StageID": 900021,
+      "MonsterList": [
+        [
+          1012010,
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 32,
+      "StageID": 900022,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 9,
+      "StageID": 900051,
+      "MonsterList": [
+        [
+          1012030,
+          1012030,
+          1022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900055,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          8003020,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 11,
+      "StageID": 900056,
+      "MonsterList": [
+        [
+          1002050,
+          1002050,
+          1002050,
+          1002050
+        ],
+        [
+          101201003,
+          101203002,
+          101203002,
+          100202003
+        ],
+        [
+          100202003,
+          101203002,
+          100204007,
+          100205006
+        ]
+      ]
+    },
+    {
+      "Level": 11,
+      "StageID": 900059,
+      "MonsterList": [
+        [
+          101301009,
+          101302007
+        ]
+      ]
+    },
+    {
+      "Level": 11,
+      "StageID": 900060,
+      "MonsterList": [
+        [
+          8003010,
+          8003020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900061,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900062,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900063,
+      "MonsterList": [
+        [
+          1002050,
+          1002030,
+          1002050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900064,
+      "MonsterList": [
+        [
+          1012010,
+          1012010,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 900065,
+      "MonsterList": [
+        [
+          1012010,
+          1012020,
+          1012020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900091,
+      "MonsterList": [
+        [
+          1012030,
+          1002020,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900092,
+      "MonsterList": [
+        [
+          1012030,
+          1002020,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900093,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900094,
+      "MonsterList": [
+        [
+          1012010,
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900095,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900096,
+      "MonsterList": [
+        [
+          1012010,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900101,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900102,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900103,
+      "MonsterList": [
+        [
+          1002040,
+          100301002,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900104,
+      "MonsterList": [
+        [
+          1002050,
+          1002040,
+          1002050
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900105,
+      "MonsterList": [
+        [
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900106,
+      "MonsterList": [
+        [
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 900107,
+      "MonsterList": [
+        [
+          1002040,
+          100301002,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 900201,
+      "MonsterList": [
+        [
+          1022020,
+          1023010,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 900202,
+      "MonsterList": [
+        [
+          1022010,
+          1023020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 900203,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 85,
+      "StageID": 900302,
+      "MonsterList": [
+        [
+          3002030,
+          3002010,
+          3003010,
+          3002030
+        ],
+        [
+          3003010
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000010,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000011,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000012,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000013,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000014,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000015,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000016,
+      "MonsterList": [
+        [
+          1012020,
+          1012021,
+          1012021,
+          1012021,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 23,
+      "StageID": 9000020,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 23,
+      "StageID": 9000021,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 23,
+      "StageID": 9000022,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 23,
+      "StageID": 9000023,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 23,
+      "StageID": 9000024,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 23,
+      "StageID": 9000025,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 23,
+      "StageID": 9000026,
+      "MonsterList": [
+        [
+          1022020,
+          8003020,
+          1022020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000030,
+      "MonsterList": [
+        [
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000031,
+      "MonsterList": [
+        [
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 39,
+      "StageID": 9000032,
+      "MonsterList": [
+        [
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 49,
+      "StageID": 9000033,
+      "MonsterList": [
+        [
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 59,
+      "StageID": 9000034,
+      "MonsterList": [
+        [
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 69,
+      "StageID": 9000035,
+      "MonsterList": [
+        [
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 74,
+      "StageID": 9000036,
+      "MonsterList": [
+        [
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000040,
+      "MonsterList": [
+        [
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000041,
+      "MonsterList": [
+        [
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 39,
+      "StageID": 9000042,
+      "MonsterList": [
+        [
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 49,
+      "StageID": 9000043,
+      "MonsterList": [
+        [
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 59,
+      "StageID": 9000044,
+      "MonsterList": [
+        [
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 69,
+      "StageID": 9000045,
+      "MonsterList": [
+        [
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 74,
+      "StageID": 9000046,
+      "MonsterList": [
+        [
+          1013020,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000050,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000051,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000052,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000053,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000054,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000055,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000056,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000060,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000061,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000062,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000063,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000064,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000065,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000066,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000070,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000071,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000072,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000073,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000074,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000075,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000076,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000080,
+      "MonsterList": [
+        [
+          1012020,
+          1013020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000081,
+      "MonsterList": [
+        [
+          1012020,
+          1013020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000082,
+      "MonsterList": [
+        [
+          1012020,
+          1013020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000083,
+      "MonsterList": [
+        [
+          1012020,
+          1013020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000084,
+      "MonsterList": [
+        [
+          1012020,
+          1013020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000085,
+      "MonsterList": [
+        [
+          1012020,
+          1013020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 15,
+      "StageID": 9000086,
+      "MonsterList": [
+        [
+          1012020,
+          1013020,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000130,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000131,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 39,
+      "StageID": 9000132,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 49,
+      "StageID": 9000133,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 59,
+      "StageID": 9000134,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 69,
+      "StageID": 9000135,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 74,
+      "StageID": 9000136,
+      "MonsterList": [
+        [
+          1012020,
+          1012030,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000140,
+      "MonsterList": [
+        [
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000141,
+      "MonsterList": [
+        [
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 39,
+      "StageID": 9000142,
+      "MonsterList": [
+        [
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 49,
+      "StageID": 9000143,
+      "MonsterList": [
+        [
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 59,
+      "StageID": 9000144,
+      "MonsterList": [
+        [
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 69,
+      "StageID": 9000145,
+      "MonsterList": [
+        [
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 74,
+      "StageID": 9000146,
+      "MonsterList": [
+        [
+          1012020,
+          1012010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000150,
+      "MonsterList": [
+        [
+          1012020,
+          1013010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000151,
+      "MonsterList": [
+        [
+          1012020,
+          1013010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 39,
+      "StageID": 9000152,
+      "MonsterList": [
+        [
+          1012020,
+          1013010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 49,
+      "StageID": 9000153,
+      "MonsterList": [
+        [
+          1012020,
+          1013010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 59,
+      "StageID": 9000154,
+      "MonsterList": [
+        [
+          1012020,
+          1013010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 69,
+      "StageID": 9000155,
+      "MonsterList": [
+        [
+          1012020,
+          1013010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 74,
+      "StageID": 9000156,
+      "MonsterList": [
+        [
+          1012020,
+          1013010,
+          1012020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000160,
+      "MonsterList": [
+        [
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000161,
+      "MonsterList": [
+        [
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 39,
+      "StageID": 9000162,
+      "MonsterList": [
+        [
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 49,
+      "StageID": 9000163,
+      "MonsterList": [
+        [
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 59,
+      "StageID": 9000164,
+      "MonsterList": [
+        [
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 69,
+      "StageID": 9000165,
+      "MonsterList": [
+        [
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 74,
+      "StageID": 9000166,
+      "MonsterList": [
+        [
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000170,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000171,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000172,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000173,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000174,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000175,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000176,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000180,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002050,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000181,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002050,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000182,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002050,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000183,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002050,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000184,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002050,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000185,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002050,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000186,
+      "MonsterList": [
+        [
+          1002040,
+          1002030,
+          1002050,
+          1002030,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000190,
+      "MonsterList": [
+        [
+          1003010,
+          1004020,
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000191,
+      "MonsterList": [
+        [
+          1003010,
+          1004020,
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000192,
+      "MonsterList": [
+        [
+          1003010,
+          1004020,
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000193,
+      "MonsterList": [
+        [
+          1003010,
+          1004020,
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000194,
+      "MonsterList": [
+        [
+          1003010,
+          1004020,
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000195,
+      "MonsterList": [
+        [
+          1003010,
+          1004020,
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 25,
+      "StageID": 9000196,
+      "MonsterList": [
+        [
+          1003010,
+          1004020,
+          1003010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000230,
+      "MonsterList": [
+        [
+          8001040,
+          8001050,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000231,
+      "MonsterList": [
+        [
+          8001040,
+          8001050,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000232,
+      "MonsterList": [
+        [
+          8001040,
+          8001050,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000233,
+      "MonsterList": [
+        [
+          8001040,
+          8001050,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000234,
+      "MonsterList": [
+        [
+          8001040,
+          8001050,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000235,
+      "MonsterList": [
+        [
+          8001040,
+          8001050,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000236,
+      "MonsterList": [
+        [
+          8001040,
+          8001050,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000240,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          8001040,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000241,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          8001040,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000242,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          8001040,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000243,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          8001040,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000244,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          8001040,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000245,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          8001040,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000246,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          8001040,
+          8001040
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000250,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          2022020,
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000251,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          2022020,
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000252,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          2022020,
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000253,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          2022020,
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000254,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          2022020,
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000255,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          2022020,
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000256,
+      "MonsterList": [
+        [
+          8001050,
+          2022020,
+          2022020,
+          8001050
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000260,
+      "MonsterList": [
+        [
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000261,
+      "MonsterList": [
+        [
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000262,
+      "MonsterList": [
+        [
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000263,
+      "MonsterList": [
+        [
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000264,
+      "MonsterList": [
+        [
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000265,
+      "MonsterList": [
+        [
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000266,
+      "MonsterList": [
+        [
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000270,
+      "MonsterList": [
+        [
+          2022020,
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000271,
+      "MonsterList": [
+        [
+          2022020,
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000272,
+      "MonsterList": [
+        [
+          2022020,
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000273,
+      "MonsterList": [
+        [
+          2022020,
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000274,
+      "MonsterList": [
+        [
+          2022020,
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000275,
+      "MonsterList": [
+        [
+          2022020,
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000276,
+      "MonsterList": [
+        [
+          2022020,
+          2022010,
+          2022020,
+          2022010
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000280,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000281,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000282,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000283,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000284,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000285,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000286,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000290,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000291,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000292,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000293,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000294,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000295,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000296,
+      "MonsterList": [
+        [
+          1002040,
+          1002050,
+          1002050,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000300,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000301,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000302,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000303,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000304,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000305,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000306,
+      "MonsterList": [
+        [
+          1022010,
+          8003010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000310,
+      "MonsterList": [
+        [
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000311,
+      "MonsterList": [
+        [
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000312,
+      "MonsterList": [
+        [
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000313,
+      "MonsterList": [
+        [
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000314,
+      "MonsterList": [
+        [
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000315,
+      "MonsterList": [
+        [
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000316,
+      "MonsterList": [
+        [
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000320,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000321,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000322,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000323,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000324,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000325,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 34,
+      "StageID": 9000326,
+      "MonsterList": [
+        [
+          1002040,
+          1002040,
+          1002040,
+          1002040
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000330,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000331,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000332,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000333,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000334,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000335,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000336,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000340,
+      "MonsterList": [
+        [
+          1022010,
+          8001020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000341,
+      "MonsterList": [
+        [
+          1022010,
+          8001020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000342,
+      "MonsterList": [
+        [
+          1022010,
+          8001020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000343,
+      "MonsterList": [
+        [
+          1022010,
+          8001020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000344,
+      "MonsterList": [
+        [
+          1022010,
+          8001020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000345,
+      "MonsterList": [
+        [
+          1022010,
+          8001020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 38,
+      "StageID": 9000346,
+      "MonsterList": [
+        [
+          1022010,
+          8001020,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000350,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000351,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000352,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000353,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000354,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000355,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000356,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000360,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000361,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000362,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000363,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000364,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000365,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000366,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000370,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000371,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000372,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000373,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000374,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000375,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 30,
+      "StageID": 9000376,
+      "MonsterList": [
+        [
+          1022010,
+          1022010,
+          1022010,
+          1022010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000380,
+      "MonsterList": [
+        [
+          8012010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000381,
+      "MonsterList": [
+        [
+          8012010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000382,
+      "MonsterList": [
+        [
+          8012010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000383,
+      "MonsterList": [
+        [
+          8012010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000384,
+      "MonsterList": [
+        [
+          8012010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000385,
+      "MonsterList": [
+        [
+          8012010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000386,
+      "MonsterList": [
+        [
+          8012010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000390,
+      "MonsterList": [
+        [
+          8012010,
+          2013010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000391,
+      "MonsterList": [
+        [
+          8012010,
+          2013010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000392,
+      "MonsterList": [
+        [
+          8012010,
+          2013010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000393,
+      "MonsterList": [
+        [
+          8012010,
+          2013010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000394,
+      "MonsterList": [
+        [
+          8012010,
+          2013010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000395,
+      "MonsterList": [
+        [
+          8012010,
+          2013010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 40,
+      "StageID": 9000396,
+      "MonsterList": [
+        [
+          8012010,
+          2013010,
+          8012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000400,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000401,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000402,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000403,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000404,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000405,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000406,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000410,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000411,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000412,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000413,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000414,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000415,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000416,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012030,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000420,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000421,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000422,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000423,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000424,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000425,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000426,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000430,
+      "MonsterList": [
+        [
+          1002020,
+          1012010,
+          1012010,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000431,
+      "MonsterList": [
+        [
+          1002020,
+          1012010,
+          1012010,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000432,
+      "MonsterList": [
+        [
+          1002020,
+          1012010,
+          1012010,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000433,
+      "MonsterList": [
+        [
+          1002020,
+          1012010,
+          1012010,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000434,
+      "MonsterList": [
+        [
+          1002020,
+          1012010,
+          1012010,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000435,
+      "MonsterList": [
+        [
+          1002020,
+          1012010,
+          1012010,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000436,
+      "MonsterList": [
+        [
+          1002020,
+          1012010,
+          1012010,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000440,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000441,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000442,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000443,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000444,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000445,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000446,
+      "MonsterList": [
+        [
+          1002020,
+          1002020,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000450,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000451,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000452,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000453,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000454,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000455,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000456,
+      "MonsterList": [
+        [
+          1012010,
+          1012030,
+          1012010,
+          1012030
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000460,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000461,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000462,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000463,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000464,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000465,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000466,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000470,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000471,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000472,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000473,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000474,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000475,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000476,
+      "MonsterList": [
+        [
+          1002020,
+          1012030,
+          1012030,
+          1002020,
+          1002020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000480,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000481,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000482,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000483,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000484,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000485,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000486,
+      "MonsterList": [
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000490,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000491,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000492,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000493,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000494,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000495,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000496,
+      "MonsterList": [
+        [
+          1013020
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000500,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000501,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000502,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000503,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000504,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000505,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000506,
+      "MonsterList": [
+        [
+          1013020,
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000520,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000521,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000522,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000523,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000524,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000525,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000526,
+      "MonsterList": [
+        [
+          8003011
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000530,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000531,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000532,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000533,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000534,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000535,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000536,
+      "MonsterList": [
+        [
+          8003021
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000540,
+      "MonsterList": [
+        [
+          800301001,
+          800302001
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000541,
+      "MonsterList": [
+        [
+          800301001,
+          800302001
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000542,
+      "MonsterList": [
+        [
+          800301001,
+          800302001
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000543,
+      "MonsterList": [
+        [
+          800301001,
+          800302001
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000544,
+      "MonsterList": [
+        [
+          800301001,
+          800302001
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000545,
+      "MonsterList": [
+        [
+          800301001,
+          800302001
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000546,
+      "MonsterList": [
+        [
+          800301001,
+          800302001
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000570,
+      "MonsterList": [
+        [
+          1012010,
+          101302001,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000571,
+      "MonsterList": [
+        [
+          1012010,
+          101302001,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000572,
+      "MonsterList": [
+        [
+          1012010,
+          101302001,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000573,
+      "MonsterList": [
+        [
+          1012010,
+          101302001,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000574,
+      "MonsterList": [
+        [
+          1012010,
+          101302001,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000575,
+      "MonsterList": [
+        [
+          1012010,
+          101302001,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000576,
+      "MonsterList": [
+        [
+          1012010,
+          101302001,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000580,
+      "MonsterList": [
+        [
+          1012010,
+          101301002,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000581,
+      "MonsterList": [
+        [
+          1012010,
+          101301002,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000582,
+      "MonsterList": [
+        [
+          1012010,
+          101301002,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000583,
+      "MonsterList": [
+        [
+          1012010,
+          101301002,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000584,
+      "MonsterList": [
+        [
+          1012010,
+          101301002,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000585,
+      "MonsterList": [
+        [
+          1012010,
+          101301002,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 20,
+      "StageID": 9000586,
+      "MonsterList": [
+        [
+          1012010,
+          101301002,
+          1012010
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429001,
+      "MonsterList": [
+        [
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202002,
+          501202001
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429002,
+      "MonsterList": [
+        [
+          5012042,
+          5012052,
+          5012062
+        ],
+        [
+          5023021,
+          5012032
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429003,
+      "MonsterList": [
+        [
+          4013018,
+          4012024
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429004,
+      "MonsterList": [
+        [
+          101201024,
+          101401018,
+          101203020
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429005,
+      "MonsterList": [
+        [
+          300203017
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429006,
+      "MonsterList": [
+        [
+          5013013,
+          5013032
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429012,
+      "MonsterList": [
+        [
+          5012042,
+          5012052,
+          5012062
+        ],
+        [
+          5023021,
+          5012032
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429013,
+      "MonsterList": [
+        [
+          4013018,
+          4012024
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429014,
+      "MonsterList": [
+        [
+          101201024,
+          101401018,
+          101203020
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429015,
+      "MonsterList": [
+        [
+          300203017
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429016,
+      "MonsterList": [
+        [
+          5013013,
+          5013032
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429026,
+      "MonsterList": [
+        [
+          5013013,
+          5013032
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429101,
+      "MonsterList": [
+        [
+          5012101,
+          5012011,
+          5012101
+        ],
+        [
+          5014022
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429102,
+      "MonsterList": [
+        [
+          3003044,
+          3003054,
+          3003034
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429103,
+      "MonsterList": [
+        [
+          1003014
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429104,
+      "MonsterList": [
+        [
+          802201003,
+          802201003
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429105,
+      "MonsterList": [
+        [
+          100205029,
+          100402017,
+          100205029
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429106,
+      "MonsterList": [
+        [
+          406201011,
+          4063012,
+          4062021,
+          406201011
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429112,
+      "MonsterList": [
+        [
+          3003044,
+          3003054,
+          3003034
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429113,
+      "MonsterList": [
+        [
+          1003014
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429114,
+      "MonsterList": [
+        [
+          802201003,
+          802201003
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429115,
+      "MonsterList": [
+        [
+          100205029,
+          100402017,
+          100205029
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429116,
+      "MonsterList": [
+        [
+          406201011,
+          4063012,
+          4062021,
+          406201011
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429126,
+      "MonsterList": [
+        [
+          406201011,
+          4063012,
+          4062021,
+          406201011
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429201,
+      "MonsterList": [
+        [
+          4014034
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429202,
+      "MonsterList": [
+        [
+          2013013,
+          2013022
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429203,
+      "MonsterList": [
+        [
+          5012062,
+          8002083,
+          5012042,
+          5012052
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429204,
+      "MonsterList": [
+        [
+          5012111
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429205,
+      "MonsterList": [
+        [
+          5012092,
+          5012092,
+          5012092,
+          5012092
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429206,
+      "MonsterList": [
+        [
+          302401013
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429212,
+      "MonsterList": [
+        [
+          2013013,
+          2013022
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429213,
+      "MonsterList": [
+        [
+          5012062,
+          8002083,
+          5012042,
+          5012052
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429214,
+      "MonsterList": [
+        [
+          5012111
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429215,
+      "MonsterList": [
+        [
+          5012092,
+          5012092,
+          5012092,
+          5012092
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429216,
+      "MonsterList": [
+        [
+          302401013
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429226,
+      "MonsterList": [
+        [
+          302401013
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429301,
+      "MonsterList": [
+        [
+          4015012
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429302,
+      "MonsterList": [
+        [
+          4015012
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429303,
+      "MonsterList": [
+        [
+          4015012
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429401,
+      "MonsterList": [
+        [
+          501402201
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429402,
+      "MonsterList": [
+        [
+          302401014
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429403,
+      "MonsterList": [
+        [
+          401403401
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 429404,
+      "MonsterList": [
+        [
+          300304401,
+          300305401,
+          300303401
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999001,
+      "MonsterList": [
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999002,
+      "MonsterList": [
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999003,
+      "MonsterList": [
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999004,
+      "MonsterList": [
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999005,
+      "MonsterList": [
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999006,
+      "MonsterList": [
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ],
+        [
+          501202001,
+          501202001,
+          501301004,
+          501202001,
+          501202001
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999007,
+      "MonsterList": [
+        [
+          1002040,
+          1002040
+        ],
+        [
+          1013010
+        ]
+      ]
+    },
+    {
+      "Level": 10,
+      "StageID": 99999008,
+      "MonsterList": [
+        [
+          4015010
         ]
       ]
     }
