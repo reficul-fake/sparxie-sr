@@ -47,7 +47,38 @@ pub const Avatar = struct {
     lightcone: Lightcone,
     relics: ArrayList(Relic),
     use_technique: bool,
+
+    pub fn initDefault(allocator: Allocator, id: u32, configured: []const Avatar) Avatar {
+        var avatar = Avatar{
+            .id = id,
+            .hp = 100,
+            .sp = 100,
+            .level = 80,
+            .promotion = 6,
+            .rank = 6,
+            .lightcone = .{ .id = 0, .rank = 0, .level = 0, .promotion = 0 },
+            .relics = ArrayList(Relic).init(allocator),
+            .use_technique = false,
+        };
+        const base = @import("../AvatarProfile.zig").baseAvatarId(id);
+        for (configured) |other| {
+            if (@import("../AvatarProfile.zig").baseAvatarId(other.id) != base) continue;
+            avatar.hp = other.hp;
+            avatar.sp = other.sp;
+            avatar.level = other.level;
+            avatar.promotion = other.promotion;
+        }
+        return avatar;
+    }
 };
+
+pub fn isOwnedAvatar(id: u32, configured: []const Avatar, owned_base_ids: []const u32) bool {
+    if (id == 0) return false;
+    const base = @import("../AvatarProfile.zig").baseAvatarId(id);
+    for (configured) |avatar| if (@import("../AvatarProfile.zig").baseAvatarId(avatar.id) == base) return true;
+    for (owned_base_ids) |owned| if (@import("../AvatarProfile.zig").baseAvatarId(owned) == base) return true;
+    return false;
+}
 
 const StatCount = struct {
     stat: u32,
@@ -55,11 +86,54 @@ const StatCount = struct {
     step: u32,
 };
 
+pub const ActivityScheduleIdRange = struct {
+    min: u32,
+    max: u32,
+};
+
+fn parseActivityScheduleIdRange(value: std.json.Value) !?ActivityScheduleIdRange {
+    if (value == .null) return null;
+    if (value != .object) return error.InvalidActivityScheduleIdRange;
+    const min_value = value.object.get("min") orelse return error.InvalidActivityScheduleIdRange;
+    const max_value = value.object.get("max") orelse return error.InvalidActivityScheduleIdRange;
+    if (min_value != .integer or max_value != .integer) return error.InvalidActivityScheduleIdRange;
+    const min = std.math.cast(u32, min_value.integer) orelse return error.InvalidActivityScheduleIdRange;
+    const max = std.math.cast(u32, max_value.integer) orelse return error.InvalidActivityScheduleIdRange;
+    if (min > max) return error.InvalidActivityScheduleIdRange;
+    return ActivityScheduleIdRange{ .min = min, .max = max };
+}
+
+pub const LuaControlConfig = struct { enabled: bool = true, port: u16 = 23302 };
+
 pub const GameConfig = struct {
+    server_lua_control: LuaControlConfig = .{},
+    avatar_profile: ?@import("../AvatarProfile.zig") = null,
+    // Current owned preset decoded from config.json.lineups; not a new JSON key.
+    active_lineup: ?@import("../LineupState.zig").Entry = null,
+    // Programmatic test fixtures may omit this; file parsing requires it.
+    scene_spawn: ?@import("../SceneSpawn.zig") = null,
     battle_config: BattleConfig,
     avatar_config: ArrayList(Avatar),
+    grid_fight_test_mode: @import("../GridFightBootstrap.zig").TestMode = .{},
+    activity_schedule_enabled: bool = true,
+    activity_schedule_id_range: ?ActivityScheduleIdRange = null,
+    activity_schedules: ?[]const @import("../ActivitySchedule.zig").Selection = null,
+
+    pub fn avatarProfile(self: *const GameConfig) @import("../AvatarProfile.zig").Document {
+        return if (self.avatar_profile) |*profile| profile.document() else .{};
+    }
+    pub fn replaceAvatarProfile(self: *GameConfig, profile: @import("../AvatarProfile.zig")) void {
+        if (self.avatar_profile) |*previous| previous.deinit();
+        self.avatar_profile = profile;
+    }
+
+    pub fn syncLineup(self: *GameConfig, state: *const @import("../LineupState.zig")) void {
+        self.active_lineup = if (state.entries.get(@import("../LineupState.zig").regularKey(state.regular_index))) |entry| entry.ownedPreset() else null;
+    }
 
     pub fn deinit(self: *GameConfig) void {
+        if (self.avatar_profile) |*profile| profile.deinit();
+        if (self.activity_schedules) |selected| self.avatar_config.allocator.free(selected);
         for (self.battle_config.monster_wave.items) |*wave| {
             wave.deinit();
         }
@@ -74,6 +148,32 @@ pub const GameConfig = struct {
 };
 
 pub fn parseConfig(root: std.json.Value, allocator: Allocator) anyerror!GameConfig {
+    var active_lineup: ?@import("../LineupState.zig").Entry = null;
+    if (root.object.get("lineups")) |value| {
+        var state: @import("../LineupState.zig") = .{};
+        defer state.deinit(allocator);
+        try state.restore(allocator, value);
+        if (state.current()) |entry| active_lineup = entry.ownedPreset();
+    }
+    const server_lua_control: LuaControlConfig = if (root.object.get("server_lua_control")) |value| blk: {
+        const parsed = try std.json.parseFromValue(LuaControlConfig, allocator, value, .{});
+        defer parsed.deinit();
+        break :blk parsed.value;
+    } else .{};
+    const grid_fight_test_mode: @import("../GridFightBootstrap.zig").TestMode = if (root.object.get("grid_fight_test_mode")) |value| blk: {
+        const parsed = try std.json.parseFromValue(@import("../GridFightBootstrap.zig").TestMode, allocator, value, .{});
+        defer parsed.deinit();
+        if (parsed.value.chapter_id < 1 or parsed.value.chapter_id > 3) return error.InvalidGridFightTestChapter;
+        break :blk parsed.value;
+    } else .{};
+    const activity_schedule_enabled = if (root.object.get("activity_schedule_enabled")) |value| switch (value) {
+        .bool => |enabled| enabled,
+        else => return error.InvalidActivityScheduleEnabled,
+    } else true;
+    const activity_schedule_id_range = try parseActivityScheduleIdRange(root.object.get("activity_schedule_id_range") orelse .null);
+    const scene_spawn = try @import("../SceneSpawn.zig").parse(root.object.get("scene_spawn") orelse return error.MissingSceneSpawn, allocator);
+    const activity_schedules = try @import("../ActivitySchedule.zig").parse(root.object.get("activity_schedules") orelse .null, allocator);
+    errdefer if (activity_schedules) |selected| allocator.free(selected);
     const battle_config_json = root.object.get("battle_config").?;
     var battle_config = BattleConfig{
         .battle_id = @intCast(battle_config_json.object.get("battle_id").?.integer),
@@ -125,7 +225,21 @@ pub fn parseConfig(root: std.json.Value, allocator: Allocator) anyerror!GameConf
         try avatar_config.append(avatar);
     }
 
+    var legacy_main: u32 = 8010;
+    for (avatar_config.items) |avatar| if (avatar.id >= 8001 and avatar.id <= 8010) {
+        legacy_main = avatar.id;
+    };
+    const avatar_profile = try @import("../AvatarProfile.zig").parse(allocator, root.object.get("avatar_profile"), .{ .main_character = legacy_main });
+
     return GameConfig{
+        .avatar_profile = avatar_profile,
+        .active_lineup = active_lineup,
+        .grid_fight_test_mode = grid_fight_test_mode,
+        .server_lua_control = server_lua_control,
+        .scene_spawn = scene_spawn,
+        .activity_schedule_enabled = activity_schedule_enabled,
+        .activity_schedule_id_range = activity_schedule_id_range,
+        .activity_schedules = activity_schedules,
         .battle_config = battle_config,
         .avatar_config = avatar_config,
     };

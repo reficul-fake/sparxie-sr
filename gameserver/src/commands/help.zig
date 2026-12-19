@@ -6,6 +6,7 @@ const Allocator = std.mem.Allocator;
 
 pub fn handle(session: *Session, _: []const u8, allocator: Allocator) !void {
     try commandhandler.sendMessage(session, "/tp to teleport, /sync to sync data from config\n", allocator);
+    try commandhandler.sendMessage(session, "/windy list to list scripts; /windy <file> to send from Lua/\n", allocator);
     try commandhandler.sendMessage(session, "/refill to refill technique point after battle\n", allocator);
     try commandhandler.sendMessage(session, "/set to set gacha banner\n", allocator);
     try commandhandler.sendMessage(session, "/node to chage node in PF, AS, MoC\n", allocator);

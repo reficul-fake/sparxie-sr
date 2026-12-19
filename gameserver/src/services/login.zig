@@ -2,7 +2,6 @@ const std = @import("std");
 const protocol = @import("protocol");
 const Session = @import("../Session.zig");
 const Packet = @import("../Packet.zig");
-const Data = @import("../data.zig");
 
 const Allocator = std.mem.Allocator;
 const ArrayList = std.ArrayList;
@@ -17,7 +16,7 @@ const content = [_]u32{
 };
 
 pub fn onPlayerGetToken(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.PlayerGetTokenScRsp.init(allocator);
+    var rsp = protocol.client.PlayerGetTokenScRsp.init(allocator);
 
     rsp.retcode = 0;
     rsp.uid = 1;
@@ -26,83 +25,68 @@ pub fn onPlayerGetToken(session: *Session, _: *const Packet, allocator: Allocato
 }
 
 pub fn onPlayerLogin(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.PlayerLoginCsReq, allocator);
+    const req = try packet.getProto(protocol.client.PlayerLoginCsReq, allocator);
     defer req.deinit();
 
-    var basic_info = protocol.PlayerBasicInfo.init(allocator);
+    var basic_info = protocol.client.PlayerBasicInfo.init(allocator);
     basic_info.stamina = 300;
     basic_info.level = 70;
     basic_info.nickname = .{ .Const = "ReversedRooms" };
-    basic_info.world_level = 6;
+    basic_info.world_level = session.world_level;
     basic_info.mcoin = 99999990;
     basic_info.hcoin = 99999990; //Jade
     basic_info.scoin = 99999990; //Money
 
-    var rsp = protocol.PlayerLoginScRsp.init(allocator);
+    var rsp = protocol.client.PlayerLoginScRsp.init(allocator);
     rsp.retcode = 0;
     rsp.login_random = req.login_random;
     rsp.stamina = 300;
     rsp.basic_info = basic_info;
+    rsp.server_timestamp_ms = @intCast(std.time.milliTimestamp());
 
     try session.send(CmdID.CmdPlayerLoginScRsp, rsp);
 }
 
 pub fn onPlayerLoginFinish(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var package_data = protocol.ContentPackageData.init(allocator);
-    package_data.cur_content_id = 0;
-    for (content) |id| {
-        try package_data.content_package_list.append(protocol.ContentPackageInfo{
-            .content_id = id,
-            .status = protocol.ContentPackageStatus.ContentPackageStatus_Finished,
-        });
-    }
-    try session.send(CmdID.CmdContentPackageSyncDataScNotify, protocol.ContentPackageSyncDataScNotify{
-        .data = package_data,
-    });
-    try session.send(CmdID.CmdPlayerLoginFinishScRsp, protocol.PlayerLoginFinishScRsp{
-        .retcode = 0,
-    });
+    var notify = try protocol.client.login_finish.notify(allocator, &content, 0);
+    defer notify.deinit();
+    try session.send(CmdID.CmdContentPackageSyncDataScNotify, notify);
+    try session.send(CmdID.CmdPlayerLoginFinishScRsp, protocol.client.PlayerLoginFinishScRsp{});
 }
 
 pub fn onContentPackageGetData(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.ContentPackageGetDataScRsp.init(allocator);
-    rsp.retcode = 0;
-    var package_data = protocol.ContentPackageData.init(allocator);
-    package_data.cur_content_id = 0;
-    for (content) |id| {
-        try package_data.content_package_list.append(protocol.ContentPackageInfo{
-            .content_id = id,
-            .status = protocol.ContentPackageStatus.ContentPackageStatus_Finished,
-        });
-    }
+    var rsp = try protocol.client.login_finish.query(allocator, &content, 0);
+    defer rsp.deinit();
     try session.send(CmdID.CmdContentPackageGetDataScRsp, rsp);
 }
 
 pub fn onSetClientPaused(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.SetClientPausedCsReq, allocator);
+    const req = try packet.getProto(protocol.client.scene_requests.SetClientPausedCsReq, allocator);
     defer req.deinit();
 
-    try session.send(CmdID.CmdSetClientPausedScRsp, protocol.SetClientPausedScRsp{
+    try session.send(CmdID.CmdSetClientPausedScRsp, protocol.client.scene_requests.SetClientPausedScRsp{
         .retcode = 0,
         .paused = req.paused,
     });
 }
 
 pub fn onGetArchiveData(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var data = protocol.ArchiveData.init(allocator);
-    try data.archive_avatar_id_list.append(1510);
-    try data.archive_missing_equipment_id_list.append(23000);
-    try session.send(CmdID.CmdGetArchiveDataScRsp, protocol.GetArchiveDataScRsp{
-        .retcode = 0,
-        .archive_data = data,
-    });
+    var rsp = protocol.client.GetArchiveDataScRsp{
+        .archive_data = try protocol.client.queries.archiveData(allocator, &.{1510}, &.{23000}),
+    };
+    defer rsp.deinit();
+    try session.send(CmdID.CmdGetArchiveDataScRsp, rsp);
 }
 pub fn onGetUpdatedArchiveData(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var data = protocol.ArchiveData.init(allocator);
-    try data.archive_avatar_id_list.append(1510);
-    try data.archive_missing_equipment_id_list.append(23000);
-    try session.send(CmdID.CmdGetUpdatedArchiveDataScRsp, protocol.GetUpdatedArchiveDataScRsp{
-        .retcode = 0,
-        .archive_data = data,
-    });
+    var rsp = protocol.client.GetUpdatedArchiveDataScRsp{
+        .archive_data = try protocol.client.queries.archiveData(allocator, &.{1510}, &.{23000}),
+    };
+    defer rsp.deinit();
+    try session.send(CmdID.CmdGetUpdatedArchiveDataScRsp, rsp);
+}
+
+// Same-version wire5 is an empty logout request with no ScRsp role.
+// Transport session disposal remains owned by the existing network lifecycle.
+pub fn onPlayerLogout(session: *Session, _: *const Packet, _: Allocator) !void {
+    try session.saveSceneSpawn();
 }

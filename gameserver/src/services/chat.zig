@@ -4,142 +4,75 @@ const Session = @import("../Session.zig");
 const Packet = @import("../Packet.zig");
 const commandhandler = @import("../command.zig");
 
-const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
 const CmdID = protocol.CmdID;
-
-const B64Decoder = std.base64.standard.Decoder;
 
 const EmojiList = [_]u32{};
 
 pub fn onGetFriendListInfo(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.GetFriendListInfoScRsp.init(allocator);
-    rsp.retcode = 0;
-
-    var assist_list = ArrayList(protocol.AssistSimpleInfo).init(allocator);
-    try assist_list.appendSlice(&[_]protocol.AssistSimpleInfo{
-        .{ .pos = 0, .level = 80, .avatar_id = 1510, .dressed_skin_id = 0 },
-        .{ .pos = 1, .level = 80, .avatar_id = 1508, .dressed_skin_id = 0 },
-        .{ .pos = 2, .level = 80, .avatar_id = 1505, .dressed_skin_id = 0 },
-    });
-
-    var friend = protocol.FriendSimpleInfo.init(allocator);
-    friend.playing_state = .PLAYING_CHALLENGE_PEAK;
-    friend.create_time = 0; //timestamp
-    friend.remark_name = .{ .Const = "ReversedRooms" }; //friend_custom_nickname
-    friend.is_marked = true;
-    friend.player_info = protocol.PlayerSimpleInfo{
-        .personal_card = 253001,
-        .signature = .{ .Const = "https://discord.gg/reversedrooms" },
-        .nickname = .{ .Const = "Himeko•NovaSR" },
-        .level = 70,
-        .uid = 2000,
-        .head_icon = 200140,
-        .head_frame_info = .{
-            .head_frame_expire_time = 4294967295,
-            .head_frame_item_id = 226004,
+    var rsp = protocol.client.GetFriendListInfoScRsp.init(allocator);
+    defer rsp.deinit();
+    // Publish the confirmed player core. Assist/frame/mark/playing-state roles remain unconfirmed.
+    try rsp.friend_list.append(.{
+        .player_info = .{
+            .personal_card = 253001,
+            .signature = .{ .Const = "https://discord.gg/reversedrooms" },
+            .nickname = .{ .Const = "Himeko•NovaSR" },
+            .level = 70,
+            .uid = 2000,
+            .head_icon = 200140,
+            .chat_bubble_id = 220008,
+            // Preserve the simulator's numeric policy; target enum business names remain unconfirmed.
+            .platform = @enumFromInt(2),
+            .online_status = @enumFromInt(1),
         },
-        .chat_bubble_id = 220008,
-        .assist_simple_info_list = assist_list,
-        .platform = protocol.PlatformType.ANDROID,
-        .online_status = protocol.FriendOnlineStatus.FRIEND_ONLINE_STATUS_ONLINE,
-    };
-    try rsp.friend_list.append(friend);
+    });
     try session.send(CmdID.CmdGetFriendListInfoScRsp, rsp);
 }
+
 pub fn onChatEmojiList(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.GetChatEmojiListScRsp.init(allocator);
-
-    rsp.retcode = 0;
-    try rsp.chat_emoji_list.appendSlice(&EmojiList);
-
+    var rsp = try protocol.client.simple_action.emojiReply(allocator, &EmojiList);
+    defer rsp.deinit();
     try session.send(CmdID.CmdGetChatEmojiListScRsp, rsp);
 }
 pub fn onPrivateChatHistory(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.GetPrivateChatHistoryScRsp.init(allocator);
-
-    rsp.retcode = 0;
-    rsp.target_side = 1;
-    rsp.contact_side = 2000;
-    try rsp.chat_message_list.appendSlice(&[_]protocol.ChatMessageData{
-        try makeTextChat(allocator, 2000, "Use https://relic-builder.vercel.app/ to setup config"),
-        try makeTextChat(allocator, 2000, "/help for command list"),
-        try makeTextChat(allocator, 2000, "to use command, use '/' first"),
-    });
-
+    var rsp = try protocol.client.private_chat.defaultReply(allocator);
+    defer rsp.deinit();
     try session.send(CmdID.CmdGetPrivateChatHistoryScRsp, rsp);
 }
 
-pub fn onGetAiPamChatHistory(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.GetAiPamChatHistoryScRsp.init(allocator);
-
-    rsp.retcode = 0;
-    rsp.target_side = 1;
-    try rsp.JPCMGNGNONJ.appendSlice(&[_]protocol.ChatMessageData{
-        try makeTextChat(allocator, 2000, "Kill all nantong :Đ"),
-    });
-
-    try session.send(CmdID.CmdGetAiPamChatHistoryScRsp, rsp);
-}
-
-fn makeTextChat(
-    allocator: Allocator,
-    uid: u32,
-    text: []const u8,
-) !protocol.ChatMessageData {
-    var datas = std.ArrayList(protocol.MessageChatData).init(allocator);
-    try datas.append(.{
-        .message_type = .MSG_TYPE_CUSTOM_TEXT,
-        .chat_data = .{
-            .extend_type = .{
-                .message_text = .{ .Const = text },
-            },
-        },
-    });
-
-    return .{
-        .message_datas = datas,
-        .CKHPFFENOBE = .{
-            .role_id = uid,
-            .KPOBMNLKLOK = .HCMEILLLKBD_JDOAIPKBIPE,
-        },
-    };
+pub fn onGetAiPamChatHistory(session: *Session, _: *const Packet, _: Allocator) !void {
+    try session.send_empty(CmdID.CmdGetAiPamChatHistoryScRsp);
 }
 
 pub fn onSendMsg(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    std.debug.print("Received packet: {any}\n", .{packet});
-    const req = protocol.SendMsgCsReq.init(allocator);
-    defer req.deinit();
-
-    std.debug.print("Decoded request: {any}\n", .{req});
-    std.debug.print("Raw packet body: {any}\n", .{packet.body});
-    var msg_text: []const u8 = "";
-    if (packet.body.len > 9 and packet.body[11] == 47) {
-        msg_text = packet.body[11 .. packet.body.len - 4];
-    }
-    std.debug.print("Manually extracted message text: '{s}'\n", .{msg_text});
-
-    if (msg_text.len > 0) {
-        if (std.mem.indexOf(u8, msg_text, "/") != null) {
-            std.debug.print("Message contains a '/'\n", .{});
-            try commandhandler.handleCommand(session, msg_text, allocator);
-        } else {
-            std.debug.print("Message does not contain a '/'\n", .{});
-            try commandhandler.sendMessage(session, msg_text, allocator);
+    // Partial decode allocations are scoped to this request, including malformed nested text.
+    var arena = std.heap.ArenaAllocator.init(allocator);
+    defer arena.deinit();
+    const req = try packet.getProto(protocol.client.business_chat.SendMsgCsReq, arena.allocator());
+    if (req.message_datas) |message| {
+        if (message.message_type != .MSG_TYPE_CUSTOM_TEXT) return error.UnadaptedRequest;
+        if (message.chat_data) |data| {
+            if (data.extend_type) |content| {
+                if (content != .message_text) return error.UnadaptedRequest;
+                const text = content.message_text.getSlice();
+                if (text.len > 0) {
+                    if (std.mem.startsWith(u8, text, "/")) {
+                        try commandhandler.handleCommand(session, text, allocator);
+                    } else {
+                        try commandhandler.sendMessage(session, text, allocator);
+                    }
+                }
+            }
         }
-    } else {
-        std.debug.print("Empty message received\n", .{});
     }
-
-    var rsp = protocol.SendMsgScRsp.init(allocator);
-    rsp.retcode = 0;
-    try session.send(CmdID.CmdSendMsgScRsp, rsp);
+    try session.send(CmdID.CmdSendMsgScRsp, protocol.client.business_chat.SendMsgScRsp{});
 }
 
 pub fn onTriggerAiPamSpeak(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.TriggerAiPamSpeakCsReq, allocator);
+    const req = try packet.getProto(protocol.client.TriggerAiPamSpeakCsReq, allocator);
     defer req.deinit();
-    try session.send(CmdID.CmdTriggerAiPamSpeakScRsp, protocol.TriggerAiPamSpeakScRsp{
+    try session.send(CmdID.CmdTriggerAiPamSpeakScRsp, protocol.client.TriggerAiPamSpeakScRsp{
         .JMPPMNAONHM = req.JMPPMNAONHM,
         .retcode = 0,
     });

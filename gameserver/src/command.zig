@@ -29,12 +29,17 @@ const commandList = [_]Command{
     .{ .name = "tp", .action = "", .func = tp_command.handle },
     .{ .name = "unstuck", .action = "", .func = unstuck_command.handle },
     .{ .name = "sync", .action = "", .func = sync_command.onGenerateAndSync },
+    .{ .name = "windy", .action = "", .func = @import("commands/windy.zig").handle },
     .{ .name = "refill", .action = "", .func = refill_command.onRefill },
     .{ .name = "id", .action = "", .func = value_command.onBuffId },
     .{ .name = "funmode", .action = "", .func = value_command.FunMode },
 };
 
-pub fn handleCommand(session: *Session, msg: []const u8, allocator: Allocator) !void {
+pub fn handleCommand(session: *Session, msg: []const u8, _: Allocator) !void {
+    return @import("ServerHooks.zig").command(session, msg);
+}
+
+pub fn handleNative(session: *Session, msg: []const u8, allocator: Allocator) anyerror!void {
     if (msg.len < 1 or msg[0] != '/') {
         std.debug.print("Message Text 2: {any}\n", .{msg});
         return sendMessage(session, "Commands must start with a '/'", allocator);
@@ -55,10 +60,12 @@ pub fn handleCommand(session: *Session, msg: []const u8, allocator: Allocator) !
 }
 
 pub fn sendMessage(session: *Session, msg: []const u8, allocator: Allocator) !void {
-    var chat = protocol.RevcMsgScNotify.init(allocator);
-    chat.chat_type = protocol.ChatType.CHAT_TYPE_PRIVATE;
-    chat.source_uid = 1;
-    var message_datas = std.ArrayList(protocol.MessageChatData).init(allocator);
+    @import("ServerLuaEvents.zig").add(session.address, .log, msg);
+    var chat = protocol.client.business_chat.RevcMsgScNotify.init(allocator);
+    defer chat.deinit();
+    chat.PBFBCEFPNCH = @enumFromInt(@intFromEnum(protocol.ChatType.CHAT_TYPE_PRIVATE));
+    chat.LLBPMJGKHEH = 1;
+    var message_datas = std.ArrayList(protocol.client.business_chat.MessageChatData).init(allocator);
     try message_datas.append(.{
         .message_type = .MSG_TYPE_CUSTOM_TEXT,
         .chat_data = .{
@@ -67,7 +74,7 @@ pub fn sendMessage(session: *Session, msg: []const u8, allocator: Allocator) !vo
             },
         },
     });
-    chat.recv_message_data = .{
+    chat.JDOJAMHCAJD = .{
         .message_datas = message_datas,
         .CKHPFFENOBE = .{
             .role_id = 2000,

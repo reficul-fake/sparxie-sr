@@ -2,39 +2,28 @@ const std = @import("std");
 const protocol = @import("protocol");
 const Session = @import("../Session.zig");
 const Packet = @import("../Packet.zig");
-
+const PetState = @import("../PetState.zig");
 const Allocator = std.mem.Allocator;
-const CmdID = protocol.CmdID;
-
-const OwnedPet = [_]u32{ 251001, 251002, 251003, 251004 };
+const q = protocol.client.pet;
 
 pub fn onGetPetData(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.GetPetDataScRsp.init(allocator);
-    rsp.retcode = 0;
-    rsp.cur_pet_id = 1004;
-    try rsp.unlocked_pet_id.appendSlice(&OwnedPet);
-    try session.send(CmdID.CmdGetPetDataScRsp, rsp);
+    var rsp = q.GetPetDataScRsp.init(allocator);
+    defer rsp.deinit();
+    try rsp.normal_pet_id_list.appendSlice(&PetState.owned_pet_ids);
+    rsp.summon_state = session.pet_state.current;
+    try session.send(.CmdGetPetDataScRsp, rsp);
 }
 pub fn onRecallPet(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.RecallPetCsReq, allocator);
+    const req = try packet.getProto(q.RecallPetCsReq, allocator);
     defer req.deinit();
-    std.debug.print("REQUEST RECALL PET: {}\n", .{req.summoned_pet_id});
-    try session.send(CmdID.CmdRecallPetScRsp, protocol.RecallPetScRsp{
-        .retcode = 0,
-        .cur_pet_id = req.summoned_pet_id,
-        .select_pet_id = req.summoned_pet_id,
-    });
+    try session.send(.CmdRecallPetScRsp, q.RecallPetScRsp{ .summon_state = .{} });
+    session.pet_state.current = .{};
 }
 pub fn onSummonPet(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.SummonPetCsReq, allocator);
+    const req = try packet.getProto(q.SummonPetCsReq, allocator);
     defer req.deinit();
-    std.debug.print("REQUEST SUMMON PET: {}\n", .{req.summoned_pet_id});
-    try session.send(CmdID.CmdCurPetChangedScNotify, protocol.CurPetChangedScNotify{
-        .cur_pet_id = req.summoned_pet_id,
-    });
-    try session.send(CmdID.CmdSummonPetScRsp, protocol.SummonPetScRsp{
-        .retcode = 0,
-        .cur_pet_id = req.summoned_pet_id,
-        .select_pet_id = req.summoned_pet_id,
-    });
+    const state = try PetState.fromRequest(req);
+    // Current response callback updates the Pet state; no guessed legacy notify.
+    try session.send(.CmdSummonPetScRsp, q.SummonPetScRsp{ .summon_state = state });
+    session.pet_state.current = state;
 }

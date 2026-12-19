@@ -1,4 +1,44 @@
 {
+  "server_lua_control": {
+    "enabled": true,
+    "port": 23302
+  },
+  "grid_fight_test_mode": {
+    "enabled": false,
+    "opening_equipment": [],
+    "chapter_id": 1,
+    "continuous_chapters": false,
+    "portal_choices": [
+      101,
+      102,
+      103
+    ],
+    "augment_choices": [
+      102601,
+      203401,
+      301501
+    ]
+  },
+  "activity_schedule_enabled": true,
+  "activity_schedule_id_range": null,
+  "scene_spawn": {
+    "plane_id": 20322,
+    "floor_id": 20322001,
+    "entry_id": 2032202,
+    "teleport_id": 0,
+    "content_id": 0,
+    "game_story_line_id": 0,
+    "pos": {
+      "x": -4737,
+      "y": 96400,
+      "z": 157175
+    },
+    "rot": {
+      "x": 0,
+      "y": 93317,
+      "z": 0
+    }
+  },
   "avatar_config": [
     {
       "name": "1508",
@@ -143,6 +183,30 @@
         "63256,15,2,4,5:1:2,7:1:2,8:1:2,9:6:12"
       ],
       "use_technique": true
+    },
+    {
+      "name": "huohuo",
+      "id": 1217,
+      "hp": 100,
+      "sp": 50,
+      "level": 80,
+      "promotion": 6,
+      "rank": 6,
+      "lightcone": {
+        "id": 21007,
+        "rank": 5,
+        "level": 80,
+        "promotion": 6
+      },
+      "relics": [
+        "61011,15,1,4,12:6:12,7:1:2,4:1:2,6:1:2",
+        "61012,15,1,4,7:1:2,12:6:12,6:1:2,4:1:2",
+        "61013,15,3,4,7:1:2,12:6:12,1:1:2,4:1:2",
+        "61014,15,4,4,12:6:12,6:1:2,4:1:2,1:1:2",
+        "63105,15,1,4,12:4:8,7:3:6,6:1:2,1:1:2",
+        "63106,15,1,4,7:6:12,1:1:2,4:1:2,6:1:2"
+      ],
+      "use_technique": true
     }
   ],
   "battle_config": {
@@ -156,5 +220,1167 @@
     ],
     "monster_level": 82,
     "blessings": []
+  },
+  "avatar_profile": {
+    "main_character": 8010,
+    "march_7th": 1224,
+    "skins": [
+      {
+        "avatar_id": 1001,
+        "skin_id": 1100101
+      },
+      {
+        "avatar_id": 1303,
+        "skin_id": 1130301
+      },
+      {
+        "avatar_id": 1310,
+        "skin_id": 1131001
+      },
+      {
+        "avatar_id": 1415,
+        "skin_id": 1141501
+      },
+      {
+        "avatar_id": 1407,
+        "skin_id": 1140701
+      }
+    ],
+    "enhanced": [
+      1005,
+      1006,
+      1205,
+      1212,
+      1306,
+      1307,
+      1102,
+      1217,
+      1310,
+      1004
+    ]
+  },
+  "inventory": {
+    "equipment": [
+      {
+        "uid": 12064,
+        "owner": 1508,
+        "data": {
+          "id": 23061,
+          "rank": 5,
+          "level": 80,
+          "promotion": 6
+        }
+      },
+      {
+        "uid": 12072,
+        "owner": 1509,
+        "data": {
+          "id": 23062,
+          "rank": 5,
+          "level": 80,
+          "promotion": 6
+        }
+      },
+      {
+        "uid": 12080,
+        "owner": 1510,
+        "data": {
+          "id": 23060,
+          "rank": 5,
+          "level": 80,
+          "promotion": 6
+        }
+      },
+      {
+        "uid": 64048,
+        "owner": 8006,
+        "data": {
+          "id": 23019,
+          "rank": 5,
+          "level": 80,
+          "promotion": 6
+        }
+      },
+      {
+        "uid": 64064,
+        "owner": 8008,
+        "data": {
+          "id": 24005,
+          "rank": 5,
+          "level": 80,
+          "promotion": 6
+        }
+      },
+      {
+        "uid": 64080,
+        "owner": 8010,
+        "data": {
+          "id": 24006,
+          "rank": 5,
+          "level": 80,
+          "promotion": 6
+        }
+      },
+      {
+        "uid": 9736,
+        "owner": 1217,
+        "data": {
+          "id": 21007,
+          "rank": 5,
+          "level": 80,
+          "promotion": 6
+        }
+      }
+    ],
+    "relics": [
+      {
+        "uid": 12065,
+        "owner": 1508,
+        "type": 1,
+        "data": {
+          "id": 61221,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12066,
+        "owner": 1508,
+        "type": 2,
+        "data": {
+          "id": 61222,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12067,
+        "owner": 1508,
+        "type": 3,
+        "data": {
+          "id": 61223,
+          "level": 15,
+          "main_affix_id": 5,
+          "sub_count": 4,
+          "stat1": 2,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 5,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 7,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 8,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12068,
+        "owner": 1508,
+        "type": 4,
+        "data": {
+          "id": 61224,
+          "level": 15,
+          "main_affix_id": 2,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 2,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 3,
+          "step3": 6,
+          "stat4": 9,
+          "cnt4": 4,
+          "step4": 7
+        }
+      },
+      {
+        "uid": 12069,
+        "owner": 1508,
+        "type": 5,
+        "data": {
+          "id": 63245,
+          "level": 15,
+          "main_affix_id": 9,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 5,
+          "step2": 10,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 9,
+          "cnt4": 2,
+          "step4": 3
+        }
+      },
+      {
+        "uid": 12070,
+        "owner": 1508,
+        "type": 6,
+        "data": {
+          "id": 63246,
+          "level": 15,
+          "main_affix_id": 4,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 2,
+          "step1": 3,
+          "stat2": 8,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 9,
+          "cnt3": 5,
+          "step3": 10,
+          "stat4": 2,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12073,
+        "owner": 1509,
+        "type": 1,
+        "data": {
+          "id": 61311,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 4,
+          "step3": 8,
+          "stat4": 9,
+          "cnt4": 3,
+          "step4": 5
+        }
+      },
+      {
+        "uid": 12074,
+        "owner": 1509,
+        "type": 2,
+        "data": {
+          "id": 61312,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 1,
+          "stat4": 9,
+          "cnt4": 6,
+          "step4": 11
+        }
+      },
+      {
+        "uid": 12075,
+        "owner": 1509,
+        "type": 3,
+        "data": {
+          "id": 61313,
+          "level": 15,
+          "main_affix_id": 5,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 2,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 7,
+          "cnt3": 1,
+          "step3": 1,
+          "stat4": 8,
+          "cnt4": 6,
+          "step4": 11
+        }
+      },
+      {
+        "uid": 12076,
+        "owner": 1509,
+        "type": 4,
+        "data": {
+          "id": 61314,
+          "level": 15,
+          "main_affix_id": 2,
+          "sub_count": 4,
+          "stat1": 2,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 1,
+          "stat4": 9,
+          "cnt4": 6,
+          "step4": 11
+        }
+      },
+      {
+        "uid": 12077,
+        "owner": 1509,
+        "type": 5,
+        "data": {
+          "id": 63285,
+          "level": 15,
+          "main_affix_id": 7,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12078,
+        "owner": 1509,
+        "type": 6,
+        "data": {
+          "id": 63286,
+          "level": 15,
+          "main_affix_id": 2,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12081,
+        "owner": 1510,
+        "type": 1,
+        "data": {
+          "id": 61311,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 1,
+          "stat4": 9,
+          "cnt4": 6,
+          "step4": 11
+        }
+      },
+      {
+        "uid": 12082,
+        "owner": 1510,
+        "type": 2,
+        "data": {
+          "id": 61312,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 4,
+          "step3": 7,
+          "stat4": 9,
+          "cnt4": 3,
+          "step4": 6
+        }
+      },
+      {
+        "uid": 12083,
+        "owner": 1510,
+        "type": 3,
+        "data": {
+          "id": 61313,
+          "level": 15,
+          "main_affix_id": 5,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 2,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12084,
+        "owner": 1510,
+        "type": 4,
+        "data": {
+          "id": 61314,
+          "level": 15,
+          "main_affix_id": 2,
+          "sub_count": 4,
+          "stat1": 2,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 1,
+          "stat4": 9,
+          "cnt4": 6,
+          "step4": 11
+        }
+      },
+      {
+        "uid": 12085,
+        "owner": 1510,
+        "type": 5,
+        "data": {
+          "id": 63275,
+          "level": 15,
+          "main_affix_id": 5,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 12086,
+        "owner": 1510,
+        "type": 6,
+        "data": {
+          "id": 63276,
+          "level": 15,
+          "main_affix_id": 4,
+          "sub_count": 4,
+          "stat1": 2,
+          "cnt1": 1,
+          "step1": 1,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 1,
+          "stat3": 8,
+          "cnt3": 6,
+          "step3": 11,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 1
+        }
+      },
+      {
+        "uid": 64049,
+        "owner": 8006,
+        "type": 1,
+        "data": {
+          "id": 61181,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 12,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 4,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 6,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64050,
+        "owner": 8006,
+        "type": 2,
+        "data": {
+          "id": 61182,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 12,
+          "cnt2": 6,
+          "step2": 12,
+          "stat3": 6,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 4,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64051,
+        "owner": 8006,
+        "type": 3,
+        "data": {
+          "id": 61183,
+          "level": 15,
+          "main_affix_id": 3,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 12,
+          "cnt2": 6,
+          "step2": 12,
+          "stat3": 1,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 4,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64052,
+        "owner": 8006,
+        "type": 4,
+        "data": {
+          "id": 61184,
+          "level": 15,
+          "main_affix_id": 4,
+          "sub_count": 4,
+          "stat1": 12,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 6,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 4,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 1,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64053,
+        "owner": 8006,
+        "type": 5,
+        "data": {
+          "id": 63075,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 12,
+          "cnt1": 4,
+          "step1": 8,
+          "stat2": 7,
+          "cnt2": 3,
+          "step2": 6,
+          "stat3": 6,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 1,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64054,
+        "owner": 8006,
+        "type": 6,
+        "data": {
+          "id": 63076,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 1,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 4,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 6,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64065,
+        "owner": 8008,
+        "type": 1,
+        "data": {
+          "id": 61231,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 9,
+          "cnt1": 2,
+          "step1": 4,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 5,
+          "cnt3": 5,
+          "step3": 10,
+          "stat4": 2,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64066,
+        "owner": 8008,
+        "type": 2,
+        "data": {
+          "id": 61232,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 9,
+          "cnt2": 6,
+          "step2": 12,
+          "stat3": 5,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 4,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64067,
+        "owner": 8008,
+        "type": 3,
+        "data": {
+          "id": 61233,
+          "level": 15,
+          "main_affix_id": 5,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 2,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 7,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 4,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64068,
+        "owner": 8008,
+        "type": 4,
+        "data": {
+          "id": 61234,
+          "level": 15,
+          "main_affix_id": 4,
+          "sub_count": 4,
+          "stat1": 9,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 5,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 2,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 4,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64069,
+        "owner": 8008,
+        "type": 5,
+        "data": {
+          "id": 63175,
+          "level": 15,
+          "main_affix_id": 6,
+          "sub_count": 4,
+          "stat1": 9,
+          "cnt1": 3,
+          "step1": 6,
+          "stat2": 5,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 2,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 7,
+          "cnt4": 4,
+          "step4": 8
+        }
+      },
+      {
+        "uid": 64070,
+        "owner": 8008,
+        "type": 6,
+        "data": {
+          "id": 63176,
+          "level": 15,
+          "main_affix_id": 2,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 7,
+          "cnt2": 6,
+          "step2": 12,
+          "stat3": 9,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 2,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64081,
+        "owner": 8010,
+        "type": 1,
+        "data": {
+          "id": 61301,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 7,
+          "cnt2": 6,
+          "step2": 12,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64082,
+        "owner": 8010,
+        "type": 2,
+        "data": {
+          "id": 61302,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 7,
+          "cnt2": 2,
+          "step2": 4,
+          "stat3": 8,
+          "cnt3": 5,
+          "step3": 10,
+          "stat4": 9,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 64083,
+        "owner": 8010,
+        "type": 3,
+        "data": {
+          "id": 61303,
+          "level": 15,
+          "main_affix_id": 4,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 2,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 7,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 9,
+          "cnt4": 6,
+          "step4": 12
+        }
+      },
+      {
+        "uid": 64084,
+        "owner": 8010,
+        "type": 4,
+        "data": {
+          "id": 61304,
+          "level": 15,
+          "main_affix_id": 4,
+          "sub_count": 4,
+          "stat1": 2,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 5,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 8,
+          "cnt3": 2,
+          "step3": 4,
+          "stat4": 9,
+          "cnt4": 5,
+          "step4": 10
+        }
+      },
+      {
+        "uid": 64085,
+        "owner": 8010,
+        "type": 5,
+        "data": {
+          "id": 63255,
+          "level": 15,
+          "main_affix_id": 2,
+          "sub_count": 4,
+          "stat1": 2,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 9,
+          "cnt4": 6,
+          "step4": 12
+        }
+      },
+      {
+        "uid": 64086,
+        "owner": 8010,
+        "type": 6,
+        "data": {
+          "id": 63256,
+          "level": 15,
+          "main_affix_id": 2,
+          "sub_count": 4,
+          "stat1": 5,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 8,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 9,
+          "cnt4": 6,
+          "step4": 12
+        }
+      },
+      {
+        "uid": 9737,
+        "owner": 1217,
+        "type": 1,
+        "data": {
+          "id": 61011,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 12,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 7,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 4,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 6,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 9738,
+        "owner": 1217,
+        "type": 2,
+        "data": {
+          "id": 61012,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 12,
+          "cnt2": 6,
+          "step2": 12,
+          "stat3": 6,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 4,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 9739,
+        "owner": 1217,
+        "type": 3,
+        "data": {
+          "id": 61013,
+          "level": 15,
+          "main_affix_id": 3,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 1,
+          "step1": 2,
+          "stat2": 12,
+          "cnt2": 6,
+          "step2": 12,
+          "stat3": 1,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 4,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 9740,
+        "owner": 1217,
+        "type": 4,
+        "data": {
+          "id": 61014,
+          "level": 15,
+          "main_affix_id": 4,
+          "sub_count": 4,
+          "stat1": 12,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 6,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 4,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 1,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 9741,
+        "owner": 1217,
+        "type": 5,
+        "data": {
+          "id": 63105,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 12,
+          "cnt1": 4,
+          "step1": 8,
+          "stat2": 7,
+          "cnt2": 3,
+          "step2": 6,
+          "stat3": 6,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 1,
+          "cnt4": 1,
+          "step4": 2
+        }
+      },
+      {
+        "uid": 9742,
+        "owner": 1217,
+        "type": 6,
+        "data": {
+          "id": 63106,
+          "level": 15,
+          "main_affix_id": 1,
+          "sub_count": 4,
+          "stat1": 7,
+          "cnt1": 6,
+          "step1": 12,
+          "stat2": 1,
+          "cnt2": 1,
+          "step2": 2,
+          "stat3": 4,
+          "cnt3": 1,
+          "step3": 2,
+          "stat4": 6,
+          "cnt4": 1,
+          "step4": 2
+        }
+      }
+    ]
+  },
+  "lineups": {
+    "active_index": 0,
+    "teams": [
+      {
+        "index": 0,
+        "leader_slot": 0,
+        "name": "Himeko•NovaSR",
+        "avatars": [
+          {
+            "avatar_id": 1508,
+            "slot": 0
+          },
+          {
+            "avatar_id": 1509,
+            "slot": 1
+          },
+          {
+            "avatar_id": 1510,
+            "slot": 2
+          },
+          {
+            "avatar_id": 8010,
+            "slot": 3
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "leader_slot": 0,
+        "name": "Team 2",
+        "avatars": []
+      },
+      {
+        "index": 2,
+        "leader_slot": 0,
+        "name": "Team 3",
+        "avatars": []
+      },
+      {
+        "index": 3,
+        "leader_slot": 0,
+        "name": "Team 4",
+        "avatars": []
+      },
+      {
+        "index": 4,
+        "leader_slot": 0,
+        "name": "Team 5",
+        "avatars": []
+      },
+      {
+        "index": 5,
+        "leader_slot": 0,
+        "name": "Team 6",
+        "avatars": []
+      },
+      {
+        "index": 6,
+        "leader_slot": 0,
+        "name": "Team 7",
+        "avatars": []
+      },
+      {
+        "index": 7,
+        "leader_slot": 0,
+        "name": "Team 8",
+        "avatars": []
+      },
+      {
+        "index": 8,
+        "leader_slot": 0,
+        "name": "Team 9",
+        "avatars": []
+      },
+      {
+        "index": 9,
+        "leader_slot": 0,
+        "name": "Team 10",
+        "avatars": []
+      }
+    ]
   }
 }

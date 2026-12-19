@@ -3,157 +3,128 @@ const protocol = @import("protocol");
 const Session = @import("../Session.zig");
 const Packet = @import("../Packet.zig");
 const Data = @import("../data.zig");
-const Uid = @import("../utils/uid.zig");
 
 const AvatarManager = @import("../manager/avatar_mgr.zig");
-const LineupManager = @import("../manager/lineup_mgr.zig");
-const ConfigManager = @import("../manager/config_mgr.zig");
+const LineupService = @import("lineup.zig");
 
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
 const CmdID = protocol.CmdID;
 
-const config = &ConfigManager.global_game_config_cache.game_config;
+const Profile = @import("../AvatarProfile.zig");
+const ProfileChange = union(enum) {
+    path: u32,
+    skin: Profile.Skin,
+    enhanced: struct { id: u32, enabled: bool },
+};
+fn changeProfile(session: *Session, change: ProfileChange) !void {
+    const config = &session.game_config_cache.game_config;
+    var next = try Profile.init(config.avatar_config.allocator, config.avatarProfile());
+    errdefer next.deinit();
+    switch (change) {
+        .path => |id| next.setPath(id),
+        .skin => |skin| try next.setSkin(skin.avatar_id, skin.skin_id),
+        .enhanced => |value| try next.setEnhanced(value.id, value.enabled),
+    }
+    if (session.player_config_path) |path| try next.save(session.allocator, std.fs.cwd(), path);
+    config.replaceAvatarProfile(next);
+}
 
 pub fn onGetAvatarData(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    Uid.resetGlobalUidGen(0);
-
-    const req = try packet.getProto(protocol.GetAvatarDataCsReq, allocator);
-    defer req.deinit();
-
-    var rsp = protocol.GetAvatarDataScRsp.init(allocator);
-    try rsp.skin_list.appendSlice(&Data.SkinList);
-    rsp.is_get_all = req.is_get_all;
-    for (Data.AllAvatars) |id| {
-        const avatar = try AvatarManager.createAllAvatar(allocator, id);
-        try rsp.avatar_list.append(avatar);
-    }
-    for (Data.AllAvatars) |id| {
-        const avatar = try AvatarManager.createAllAvatarPathData(allocator, id);
-        try rsp.avatar_path_data_info_list.append(avatar);
-    }
-    for (config.avatar_config.items) |avatarConf| {
-        const avatar = try AvatarManager.createAvatar(allocator, avatarConf);
-        try rsp.avatar_list.append(avatar);
-    }
-    for (config.avatar_config.items) |avatarConf| {
-        const avatar = try AvatarManager.createAvatarPathData(allocator, avatarConf);
-        try rsp.avatar_path_data_info_list.append(avatar);
-    }
-    try session.send(CmdID.CmdGetAvatarDataScRsp, rsp);
+    const request = try packet.getProto(protocol.client.GetAvatarDataCsReq, allocator);
+    defer request.deinit();
+    var reply = protocol.GetAvatarDataScRsp.init(allocator);
+    defer reply.deinit();
+    try reply.skin_list.appendSlice(&Data.SkinList);
+    try AvatarManager.appendSnapshot(session, allocator, &reply.avatar_list, &reply.avatar_path_data_info_list);
+    try session.send(CmdID.CmdGetAvatarDataScRsp, reply);
 }
 
 pub fn onGetBasicInfo(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.GetBasicInfoScRsp.init(allocator);
-    rsp.gender = AvatarManager.gender;
-    rsp.is_gender_set = true;
+    _ = allocator;
+    var rsp = protocol.client.makeGetBasicInfoScRsp(session.game_config_cache.game_config.avatarProfile().gender());
+    defer rsp.deinit();
     try session.send(CmdID.CmdGetBasicInfoScRsp, rsp);
 }
 
 pub fn onSetAvatarPath(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.SetAvatarPathScRsp.init(allocator);
-    const req = try packet.getProto(protocol.SetAvatarPathCsReq, allocator);
+    var rsp = protocol.client.SetAvatarPathScRsp.init(allocator);
+    const req = try packet.getProto(protocol.client.SetAvatarPathCsReq, allocator);
     defer req.deinit();
-    rsp.avatar_id = req.avatar_id;
-    switch (rsp.avatar_id) {
-        protocol.MultiPathAvatarType.Mar_7thKnightType => AvatarManager.m7th = 1001,
-        protocol.MultiPathAvatarType.Mar_7thRogueType => AvatarManager.m7th = 1224,
-        else => AvatarManager.mc_id = @intCast(@intFromEnum(rsp.avatar_id)),
-    }
-    var change = protocol.AvatarPathChangedNotify.init(allocator);
-    switch (req.avatar_id) {
+    const path: protocol.MultiPathAvatarType = @enumFromInt(@intFromEnum(req.avatar_id));
+    rsp.avatar_id = @enumFromInt(@intFromEnum(req.avatar_id));
+    try changeProfile(session, .{ .path = @intCast(@intFromEnum(req.avatar_id)) });
+    var change = protocol.client.AvatarPathChangedNotify.init(allocator);
+    defer change.deinit();
+    switch (path) {
         protocol.MultiPathAvatarType.Mar_7thKnightType => change.base_avatar_id = 1001,
         protocol.MultiPathAvatarType.Mar_7thRogueType => change.base_avatar_id = 1001,
         else => change.base_avatar_id = 8001,
     }
-    change.cur_multi_path_avatar_type = req.avatar_id;
+    change.cur_multi_path_avatar_type = @enumFromInt(@intFromEnum(req.avatar_id));
     try session.send(CmdID.CmdAvatarPathChangedNotify, change);
     try AvatarManager.syncAvatarData(session, allocator);
-    var lineup = protocol.SyncLineupNotify.init(allocator);
-    var lineup_mgr = LineupManager.LineupManager.init(allocator);
-    const refresh = try lineup_mgr.createLineup();
-    lineup.lineup = refresh;
-    try session.send(CmdID.CmdSyncLineupNotify, lineup);
+    try LineupService.syncCurrent(session, allocator);
     try session.send(CmdID.CmdSetAvatarPathScRsp, rsp);
 }
 pub fn onSetPlayerOutfit(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.SetPlayerOutfitCsReq, allocator);
-    defer req.deinit();
-    var sync = protocol.PlayerSyncScNotify.init(allocator);
-    sync.DHKFCDAGHDM = req.DHKFCDAGHDM;
+    const wire = protocol.client;
+    var source_arena = std.heap.ArenaAllocator.init(allocator);
+    defer source_arena.deinit();
+    const req = try packet.getProto(wire.SetPlayerOutfitCsReq, source_arena.allocator());
+    var sync = try wire.player_sync.fromOutfit(allocator, req.player_outfit);
+    defer sync.deinit();
     try session.send(CmdID.CmdPlayerSyncScNotify, sync);
-    try session.send(CmdID.CmdSetPlayerOutfitScRsp, protocol.SetPlayerOutfitScRsp{
+    try session.send(CmdID.CmdSetPlayerOutfitScRsp, wire.SetPlayerOutfitScRsp{
         .retcode = 0,
     });
 }
 pub fn onSetAvatarEnhancedId(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.SetAvatarEnhancedIdCsReq, allocator);
+    const req = try packet.getProto(protocol.client.avatar_enhanced.SetAvatarEnhancedIdCsReq, allocator);
     defer req.deinit();
-    if (req.enhanced_id == 0) {
-        for (&Data.EnhanceAvatarID) |*id| {
-            if (id.* == req.avatar_id) {
-                id.* = 0;
-                break;
-            }
-        }
-    } else {
-        const exists = for (&Data.EnhanceAvatarID) |id| {
-            if (id == req.avatar_id) break true;
-        } else false;
-
-        if (!exists) {
-            for (&Data.EnhanceAvatarID) |*id| {
-                if (id.* == 0) {
-                    id.* = req.avatar_id;
-                    break;
-                }
-            }
-        }
-    }
+    try changeProfile(session, .{ .enhanced = .{ .id = req.avatar_id, .enabled = req.enhanced_id != 0 } });
     try AvatarManager.syncAvatarData(session, allocator);
-    try session.send(CmdID.CmdSetAvatarEnhancedIdScRsp, protocol.SetAvatarEnhancedIdScRsp{
-        .growth_avatar_id = req.avatar_id,
+    try session.send(CmdID.CmdSetAvatarEnhancedIdScRsp, protocol.client.avatar_enhanced.SetAvatarEnhancedIdScRsp{
         .retcode = 0,
-        .unk_enhanced_id = req.enhanced_id,
     });
 }
 pub fn onDressAvatarSkin(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.DressAvatarSkinCsReq, allocator);
+    const req = try packet.getProto(protocol.client.avatar_skin.DressAvatarSkinCsReq, allocator);
     defer req.deinit();
-    AvatarManager.updateSkinId(req.avatar_id, req.skin_id);
+    try changeProfile(session, .{ .skin = .{ .avatar_id = req.avatar_id, .skin_id = req.skin_id } });
     try AvatarManager.syncAvatarData(session, allocator);
-    try session.send(CmdID.CmdDressAvatarSkinScRsp, protocol.DressAvatarSkinScRsp{
+    try session.send(CmdID.CmdDressAvatarSkinScRsp, protocol.client.avatar_skin.DressAvatarSkinScRsp{
         .retcode = 0,
     });
 }
 pub fn onTakeOffAvatarSkin(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.TakeOffAvatarSkinCsReq, allocator);
+    const req = try packet.getProto(protocol.client.avatar_skin.TakeOffAvatarSkinCsReq, allocator);
     defer req.deinit();
-    AvatarManager.updateSkinId(req.avatar_id, 0);
+    try changeProfile(session, .{ .skin = .{ .avatar_id = req.avatar_id, .skin_id = 0 } });
     try AvatarManager.syncAvatarData(session, allocator);
-    try session.send(CmdID.CmdTakeOffAvatarSkinScRsp, protocol.TakeOffAvatarSkinScRsp{
+    try session.send(CmdID.CmdTakeOffAvatarSkinScRsp, protocol.client.avatar_skin.TakeOffAvatarSkinScRsp{
         .retcode = 0,
     });
 }
 pub fn onGetBigDataAll(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.GetBigDataAllRecommendCsReq, allocator);
+    const req = try packet.getProto(protocol.client.business_actions.GetBigDataAllRecommendCsReq, allocator);
     defer req.deinit();
-    var rsp = protocol.GetBigDataAllRecommendScRsp.init(allocator);
+    var rsp = protocol.client.business_actions.GetBigDataAllRecommendScRsp.init(allocator);
     rsp.retcode = 0;
     rsp.big_data_recommend_type = req.big_data_recommend_type;
     try session.send(CmdID.CmdGetBigDataAllRecommendScRsp, rsp);
 }
 pub fn onGetBigData(session: *Session, packet: *const Packet, allocator: Allocator) !void {
-    const req = try packet.getProto(protocol.GetBigDataRecommendCsReq, allocator);
+    const req = try packet.getProto(protocol.client.GetBigDataRecommendCsReq, allocator);
     defer req.deinit();
-    var rsp = protocol.GetBigDataRecommendScRsp.init(allocator);
-    rsp.retcode = 0;
-    rsp.big_data_recommend_type = req.big_data_recommend_type;
-    rsp.equip_avatar = req.equip_avatar;
+    const rsp = protocol.client.GetBigDataRecommendScRsp{
+        .retcode = 0,
+        .big_data_recommend_type = req.big_data_recommend_type,
+        .equip_avatar = req.equip_avatar,
+    };
     try session.send(CmdID.CmdGetBigDataRecommendScRsp, rsp);
 }
-pub fn onGetPreAvatarGrowthInfo(session: *Session, _: *const Packet, allocator: Allocator) !void {
-    var rsp = protocol.GetPreAvatarGrowthInfoScRsp.init(allocator);
-    rsp.retcode = 0;
+pub fn onGetPreAvatarGrowthInfo(session: *Session, _: *const Packet, _: Allocator) !void {
+    const rsp = protocol.client.GetPreAvatarGrowthInfoScRsp{};
     try session.send(CmdID.CmdGetPreAvatarGrowthInfoScRsp, rsp);
 }

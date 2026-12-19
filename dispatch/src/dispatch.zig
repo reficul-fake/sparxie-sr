@@ -6,7 +6,7 @@ const hotfixInfo = @import("hotfix.zig");
 const Base64Encoder = @import("std").base64.standard.Encoder;
 const Base64Decoder = @import("std").base64.standard.Decoder;
 
-const HotfixInfo = struct {
+pub const HotfixInfo = struct {
     asset_bundle_url: []const u8,
     ex_resource_url: []const u8,
     lua_url: []const u8,
@@ -42,86 +42,54 @@ pub fn onQueryDispatch(_: *httpz.Request, res: *httpz.Response) !void {
 }
 
 pub fn onQueryGateway(req: *httpz.Request, res: *httpz.Response) !void {
-    var proto = protocol.GateServer.init(res.arena);
-    proto.port = 23301;
-    proto.retcode = 0;
-    proto.ip = .{ .Const = "127.0.0.1" };
-
     const query = try req.query();
     const version = query.get("version") orelse "";
-    const dispatch_seed = query.get("dispatch_seed") orelse "";
+    var info = HotfixInfo.init();
 
-    var asset_bundle_url: []const u8 = "";
-    var ex_resource_url: []const u8 = "";
-    var lua_url: []const u8 = "";
-    var ifix_url: []const u8 = "";
-
-    // Step 1: Try to fetch from hotfix.json first
-    const hotfix_from_file = hotfixInfo.Parser(res.arena, "hotfix.json", version) catch null;
-
-    if (hotfix_from_file) |hotfix| {
+    const local_hotfix = hotfixInfo.Parser(res.arena, "hotfix.json", version) catch null;
+    if (local_hotfix) |hotfix| {
         if (hotfix.assetBundleUrl.len > 0) {
-            asset_bundle_url = hotfix.assetBundleUrl;
-            ex_resource_url = hotfix.exResourceUrl;
-            lua_url = hotfix.luaUrl;
-            ifix_url = hotfix.iFixUrl;
-        }
-    }
-
-    // Step 2: If hotfix.json doesn't have URLs, try to fetch from server
-    if (asset_bundle_url.len == 0 and version.len > 0) {
-        std.log.info("Found new hotfix version: {s}, fetching from server...", .{version});
-
-        // Try multiple times for reliability
-        const max_retries = 3;
-        var retry_count: u32 = 0;
-        var server_hotfix: ?HotfixInfo = null;
-
-        while (retry_count < max_retries and server_hotfix == null) {
-            retry_count += 1;
-
-            server_hotfix = fetchHotfixInfo(res.arena, version, dispatch_seed) catch blk: {
-                if (retry_count < max_retries) {
-                    std.time.sleep(100 * std.time.ns_per_ms); // 100ms delay
-                }
-                break :blk null;
+            info = .{
+                .asset_bundle_url = hotfix.assetBundleUrl,
+                .ex_resource_url = hotfix.exResourceUrl,
+                .lua_url = hotfix.luaUrl,
+                .ifix_url = hotfix.iFixUrl,
             };
         }
-
-        if (server_hotfix) |hotfix| {
-            if (hotfix.asset_bundle_url.len > 0) {
-                // Save to hotfix.json
-                hotfixInfo.putValue(version, hotfix.asset_bundle_url, hotfix.ex_resource_url, hotfix.lua_url, hotfix.ifix_url) catch {};
-
-                asset_bundle_url = hotfix.asset_bundle_url;
-                ex_resource_url = hotfix.ex_resource_url;
-                lua_url = hotfix.lua_url;
-                ifix_url = hotfix.ifix_url;
-            }
-        }
     }
 
-    // Step 3: If still no URLs, show error message
-    if (asset_bundle_url.len == 0) {
-        std.log.err("No suitable hotfix found for version: {s}. Please check your client version or contact https://discord.gg/reversedrooms", .{version});
-        // Use placeholder URLs to avoid crashes
-        asset_bundle_url = "UNSUPPORTED_VERSION";
-        ex_resource_url = "UNSUPPORTED_VERSION";
-        lua_url = "UNSUPPORTED_VERSION";
+    if (info.asset_bundle_url.len == 0) {
+        std.log.info("No local hotfix for version: {s}; using installed resource caches with empty update URLs.", .{version});
     } else {
-        // Success - log the final URLs
         std.log.info("Hotfix for {s}:", .{version});
-        std.log.info("  Asset Bundle: {s}", .{asset_bundle_url});
-        std.log.info("  Ex Resource: {s}", .{ex_resource_url});
-        std.log.info("  Lua: {s}", .{lua_url});
+        std.log.info("  Asset Bundle: {s}", .{info.asset_bundle_url});
+        std.log.info("  Ex Resource: {s}", .{info.ex_resource_url});
+        std.log.info("  Lua: {s}", .{info.lua_url});
     }
 
-    proto.asset_bundle_url = .{ .Const = asset_bundle_url };
-    proto.ex_resource_url = .{ .Const = ex_resource_url };
-    proto.lua_url = .{ .Const = lua_url };
+    res.body = try encodeGatewayResponse(res.arena, info);
+    std.log.info("Gateway reply queued: version={s}, ip=127.0.0.1, port=23301, layout=4.5.51", .{version});
+}
 
+/// Encode the actual HTTP response without network or configuration-file access.
+pub fn encodeGatewayResponse(allocator: std.mem.Allocator, info: HotfixInfo) ![]u8 {
+    var proto = protocol.client.GateServer.init(allocator);
+    proto.ip = .{ .Const = "127.0.0.1" };
+    proto.port = 23301;
+    proto.retcode = 0;
+
+    const has_hotfix = info.asset_bundle_url.len > 0;
+    if (has_hotfix) {
+        proto.asset_bundle_url = .{ .Const = info.asset_bundle_url };
+        proto.ex_resource_url = .{ .Const = info.ex_resource_url };
+        proto.lua_url = .{ .Const = info.lua_url };
+        proto.ifix_url = .{ .Const = info.ifix_url };
+    }
+    // These flags also permit reading Persistent caches. Empty URLs separately
+    // disable online downloads in the 4.5.51 client.
     proto.enable_design_data_bundle_version_update = true;
-    proto.enable_video_bundle_version_update = true;
+    // The client shares this wire flag with Lua, audio and video updates.
+    proto.enable_asset_bundle_version_update = true;
     proto.watermark_enable = true;
     proto.enable_upload_battle_log = true;
     proto.ftc_switch = true;
@@ -131,17 +99,15 @@ pub fn onQueryGateway(req: *httpz.Request, res: *httpz.Response) !void {
     proto.ios_exam = true;
     proto.mtp_switch = true;
     proto.event_tracking_open = true;
-    proto.use_tcp = true;
+    proto.use_tcp = false;
     proto.forbid_recharge = true;
     proto.network_diagnostic = true;
-    proto.NNFLHCGDGJM = true;
-    proto.FMLPNNMJDIC = true;
 
-    const data = try proto.encode(res.arena);
-    const size = Base64Encoder.calcSize(data.len);
-    const output = try res.arena.alloc(u8, size);
+    const data = try proto.encode(allocator);
+    defer allocator.free(data);
+    const output = try allocator.alloc(u8, Base64Encoder.calcSize(data.len));
     _ = Base64Encoder.encode(output, data);
-    res.body = output;
+    return output;
 }
 
 pub fn selectHost(version: []const u8) []const u8 {
@@ -224,12 +190,13 @@ pub fn fetchHotfixInfo(allocator: std.mem.Allocator, version: []const u8, dispat
     Base64Decoder.decode(decoded_data, body) catch return error.Base64DecodeError;
 
     const gateserver_proto = protocol.GateServer.decode(decoded_data, allocator) catch return error.ProtobufDecodeError;
+    defer gateserver_proto.deinit();
 
     var hotfix = HotfixInfo.init();
-    try setUrl(allocator, &hotfix.asset_bundle_url, gateserver_proto.asset_bundle_url);
-    try setUrl(allocator, &hotfix.ex_resource_url, gateserver_proto.ex_resource_url);
-    try setUrl(allocator, &hotfix.lua_url, gateserver_proto.lua_url);
-    try setUrl(allocator, &hotfix.ifix_url, gateserver_proto.ifix_url);
+    try setUrl(allocator, &hotfix.asset_bundle_url, gateserver_proto.asset_bundle_url.getSlice());
+    try setUrl(allocator, &hotfix.ex_resource_url, gateserver_proto.ex_resource_url.getSlice());
+    try setUrl(allocator, &hotfix.lua_url, gateserver_proto.lua_url.getSlice());
+    try setUrl(allocator, &hotfix.ifix_url, gateserver_proto.ifix_url.getSlice());
 
     if (hotfix.asset_bundle_url.len == 0 or hotfix.ex_resource_url.len == 0 or hotfix.lua_url.len == 0) {
         return error.EmptyUrls;

@@ -1,31 +1,23 @@
 const std = @import("std");
 const protocol = @import("protocol");
-const Session = @import("../session.zig");
-const Packet = @import("../Packet.zig");
-const Config = @import("../data/game_config.zig");
+
+const Lineups = @import("../manager/lineup_mgr.zig");
+const Entry = @import("../LineupState.zig").Entry;
 const Res_config = @import("../data/res_config.zig");
-const AvatarManager = @import("../manager/avatar_mgr.zig");
+
 const ConfigManager = @import("../manager/config_mgr.zig");
 const Uid = @import("../utils/uid.zig");
 
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
-const CmdID = protocol.CmdID;
 
-const config = &ConfigManager.global_game_config_cache.game_config;
 const res_config = &ConfigManager.global_game_config_cache.res_config;
 const mission_config = &ConfigManager.global_game_config_cache.main_mission_config;
 const saved_values_config = &ConfigManager.global_game_config_cache.saved_values_config;
-const map_entrance_config = &ConfigManager.global_game_config_cache.map_entrance_config;
 const anchors = &ConfigManager.global_game_config_cache.anchor_config;
+const maze_plane_config = &ConfigManager.global_game_config_cache.maze_config;
 
-fn getBaseAvatarId(id: u32) u32 {
-    return switch (id) {
-        8001...8010 => 8001,
-        1224 => 1001,
-        else => id,
-    };
-}
+const getBaseAvatarId = @import("../AvatarProfile.zig").baseAvatarId;
 inline fn toVector(v: anytype) protocol.Vector {
     return .{ .x = v.x, .y = v.y, .z = v.z };
 }
@@ -36,7 +28,6 @@ fn getOrCreateGroup(
 ) !*protocol.SceneEntityGroupInfo {
     if (group_map.getPtr(group_id)) |g| return g;
     var new_group = protocol.SceneEntityGroupInfo.init(allocator);
-    new_group.state = 1;
     new_group.group_id = group_id;
     try group_map.put(group_id, new_group);
     return group_map.getPtr(group_id).?;
@@ -46,37 +37,15 @@ pub const SceneManager = struct {
     pub fn init(allocator: Allocator) SceneManager {
         return .{ .allocator = allocator };
     }
-    fn addAvatarEntities(
-        scene_group: *protocol.SceneEntityGroupInfo,
-        avatar_configs: []const Config.Avatar,
-        tele_pos: protocol.Vector,
-        tele_rot: protocol.Vector,
-        uid: u32,
-    ) !void {
-        for (avatar_configs) |avatarConf| {
-            const base_id = getBaseAvatarId(avatarConf.id);
-            try scene_group.entity_list.append(.{
-                .inst_id = 1,
-                .entity_id = @intCast(base_id + 100000),
-                .entity = .{
-                    .actor = .{
-                        .base_avatar_id = base_id,
-                        .avatar_type = .AVATAR_FORMAL_TYPE,
-                        .uid = uid,
-                        .map_layer = 0,
-                    },
-                },
-                .motion = .{ .pos = tele_pos, .rot = tele_rot },
-            });
-        }
-    }
     fn addPropEntities(
         allocator: Allocator,
         group_map: *std.AutoHashMap(u32, protocol.SceneEntityGroupInfo),
         prop_configs: []const Res_config.Props,
+        retired_groups: []const u32,
         generator: *Uid.BaseUidGen(),
     ) !void {
         for (prop_configs) |propConf| {
+            if (std.mem.indexOfScalar(u32, retired_groups, propConf.groupId) != null) continue;
             var scene_group = try getOrCreateGroup(group_map, propConf.groupId, allocator);
             var prop_info = protocol.ScenePropInfo.init(allocator);
             prop_info.prop_id = propConf.propId;
@@ -94,19 +63,26 @@ pub const SceneManager = struct {
         allocator: Allocator,
         group_map: *std.AutoHashMap(u32, protocol.SceneEntityGroupInfo),
         monster_configs: []const Res_config.Monsters,
+        retired_groups: []const u32,
         generator: *Uid.BaseUidGen(),
     ) !void {
         for (monster_configs) |monsConf| {
+            if (std.mem.indexOfScalar(u32, retired_groups, monsConf.groupId) != null) continue;
             var scene_group = try getOrCreateGroup(group_map, monsConf.groupId, allocator);
             var monster_info = protocol.SceneNpcMonsterInfo.init(allocator);
             monster_info.monster_id = monsConf.monsterId;
             monster_info.event_id = monsConf.eventId;
             monster_info.world_level = 6;
+            monster_info.has_custom_world_level = true;
+            // Entity IDs identify instances, not reusable monster definitions.
+            // Keep the high-ID category used by the existing battle/technique rules.
+            const instance_id = generator.nextId();
+            const entity_id = @import("../SceneState.zig").monsterEntityId(monsConf.monsterId, instance_id);
             try scene_group.entity_list.append(.{
                 .entity = .{ .npc_monster = monster_info },
                 .group_id = scene_group.group_id,
                 .inst_id = monsConf.instId,
-                .entity_id = if ((monsConf.monsterId / 1000) % 10 == 3) monster_info.monster_id else generator.nextId(),
+                .entity_id = entity_id,
                 .motion = .{ .pos = toVector(monsConf.pos), .rot = toVector(monsConf.rot) },
             });
         }
@@ -118,11 +94,26 @@ pub const SceneManager = struct {
         entry_id: u32,
         teleport_id: u32,
     ) !protocol.SceneInfo {
+        return self.createSceneWithLineup(plane_id, floor_id, entry_id, teleport_id, null);
+    }
+    pub fn createSceneWithLineup(
+        self: *SceneManager,
+        plane_id: u32,
+        floor_id: u32,
+        entry_id: u32,
+        teleport_id: u32,
+        lineup: ?*const @import("../LineupState.zig").Entry,
+    ) !protocol.SceneInfo {
+        var fallback: Entry = undefined;
+        const selected = lineup orelse blk: {
+            var manager = Lineups.LineupManager.init(self.allocator);
+            const preset = try manager.createLineup();
+            defer preset.deinit();
+            fallback = try Entry.fromOrdinaryLineup(preset);
+            break :blk &fallback;
+        };
         var generator = Uid.BaseUidGen().init();
         var scene_info = protocol.SceneInfo.init(self.allocator);
-        scene_info.game_mode_type = 1;
-        scene_info.plane_id = plane_id;
-        scene_info.floor_id = floor_id;
         scene_info.entry_id = entry_id;
         scene_info.scene_identifier = .{ .floor_id = floor_id };
 
@@ -137,30 +128,67 @@ pub const SceneManager = struct {
             }
         }
 
-        scene_info.leader_entity_id = config.avatar_config.items[0].id + 100000;
-        scene_info.world_id = 501;
+        scene_info.leader_entity_id = selected.leaderEntityId();
+        for (maze_plane_config.maze_plane_config.items) |plane| {
+            if (plane.challenge_plane_id == plane_id) {
+                scene_info.world_id = plane.world_id;
+                break;
+            }
+        }
+        if (scene_info.world_id == 0) return error.InvalidScenePlane;
         scene_info.client_pos_version = 1;
         var group_map = std.AutoHashMap(u32, protocol.SceneEntityGroupInfo).init(self.allocator);
         defer group_map.deinit();
+        var found_entry = false;
         for (res_config.scene_config.items) |sceneConf| {
-            for (sceneConf.teleports.items) |teleConf| {
-                if (teleConf.teleportId != teleport_id) continue;
-                var scene_group = protocol.SceneEntityGroupInfo.init(self.allocator);
-                scene_group.state = 1;
-                try addAvatarEntities(&scene_group, config.avatar_config.items, toVector(teleConf.pos), toVector(teleConf.rot), 0);
-                try scene_info.entity_group_list.append(scene_group);
-                break;
+            // The generated table has entry aliases for a floor; select this exact entry.
+            if (sceneConf.planeID != plane_id or sceneConf.entryID != entry_id) continue;
+            found_entry = true;
+            var retired_groups = ArrayList(u32).init(self.allocator);
+            defer retired_groups.deinit();
+            if (sceneConf.mission_groups) |groups| {
+                if (groups.items.len != 0) {
+                    // This same cache is sent as completed mains by GetMissionData/GetMissionStatus.
+                    var finished_main_ids = ArrayList(u32).init(self.allocator);
+                    defer finished_main_ids.deinit();
+                    for (mission_config.main_mission_config.items) |mission| try finished_main_ids.append(mission.main_mission_id);
+                    std.mem.sort(u32, finished_main_ids.items, {}, std.sort.asc(u32));
+                    retired_groups = try sceneConf.retiredMissionGroups(self.allocator, finished_main_ids.items);
+                }
             }
-            if (sceneConf.planeID == plane_id and sceneConf.entryID == entry_id) {
-                try addPropEntities(self.allocator, &group_map, sceneConf.props.items, &generator);
-                try addMonsterEntities(self.allocator, &group_map, sceneConf.monsters.items, &generator);
+            if (retired_groups.items.len != 0) std.log.scoped(.scene).debug("entry={d} completed mission groups retired={d}", .{ entry_id, retired_groups.items.len });
+            // An explicit snapshot activates both client and server Hoyo groups; omit completed mission phases.
+            if (sceneConf.client_only_groups) |groups| {
+                for (groups.items) |group_id| {
+                    if (std.mem.indexOfScalar(u32, retired_groups.items, group_id) == null) _ = try getOrCreateGroup(&group_map, group_id, self.allocator);
+                }
             }
+            const motion = spawn: {
+                // Entry shortcuts can omit teleport_id: use the entrance birth anchor.
+                if (teleport_id == 0) {
+                    if (ChallengeSceneManager.getAnchorMotion(entry_id)) |anchor| break :spawn anchor;
+                    if (sceneConf.teleports.items.len == 0) return error.MissingSceneSpawn;
+                    const first = sceneConf.teleports.items[0];
+                    break :spawn protocol.MotionInfo{ .pos = toVector(first.pos), .rot = toVector(first.rot) };
+                }
+                for (sceneConf.teleports.items) |teleConf| {
+                    if (teleConf.teleportId == teleport_id)
+                        break :spawn protocol.MotionInfo{ .pos = toVector(teleConf.pos), .rot = toVector(teleConf.rot) };
+                }
+                return error.InvalidSceneTeleport;
+            };
+            var scene_group = protocol.SceneEntityGroupInfo.init(self.allocator);
+            try selected.addActors(&scene_group, motion.pos.?, motion.rot.?);
+            try scene_info.entity_group_list.append(scene_group);
+            try addPropEntities(self.allocator, &group_map, sceneConf.props.items, retired_groups.items, &generator);
+            try addMonsterEntities(self.allocator, &group_map, sceneConf.monsters.items, retired_groups.items, &generator);
+            break;
         }
+        if (!found_entry) return error.InvalidSceneEntryResources;
         var iter = group_map.iterator();
         while (iter.next()) |entry| {
             const g = entry.value_ptr.*;
             try scene_info.entity_group_list.append(g);
-            try scene_info.entity_list.appendSlice(g.entity_list.items);
             try scene_info.opened_chests_list.append(g.group_id);
             try scene_info.custom_data_list.append(.{ .group_id = g.group_id });
         }
@@ -187,25 +215,20 @@ pub const ChallengeSceneManager = struct {
     }
     fn createBaseScene(
         self: *ChallengeSceneManager,
-        game_mode_type: u32,
         avatar_list: ArrayList(u32),
-        plane_id: u32,
         floor_id: u32,
         entry_id: u32,
         world_id: ?u32,
     ) !protocol.SceneInfo {
         var scene_info = protocol.SceneInfo.init(self.allocator);
-        scene_info.game_mode_type = game_mode_type;
-        scene_info.plane_id = plane_id;
-        scene_info.floor_id = floor_id;
         scene_info.entry_id = entry_id;
         scene_info.scene_identifier = .{ .floor_id = floor_id };
 
-        scene_info.leader_entity_id = avatar_list.items[0];
+        if (avatar_list.items.len == 0) return error.EmptyChallengeLineup;
+        scene_info.leader_entity_id = getBaseAvatarId(avatar_list.items[0]) + 100000;
         if (world_id) |wid| scene_info.world_id = wid;
 
         var scene_group = protocol.SceneEntityGroupInfo.init(self.allocator);
-        scene_group.state = 1;
         scene_group.group_id = 0;
 
         for (saved_values_config.floor_saved_values.items) |saved| {
@@ -227,8 +250,8 @@ pub const ChallengeSceneManager = struct {
                 .entity = .{
                     .actor = .{
                         .base_avatar_id = base_id,
-                        .avatar_type = .AVATAR_FORMAL_TYPE,
-                        .uid = 1,
+                        .avatar_type = @enumFromInt(3),
+                        // Local solo actor follows the ordinary scene producer; UID is not aliased.
                         .map_layer = 0,
                     },
                 },
@@ -241,22 +264,23 @@ pub const ChallengeSceneManager = struct {
     fn addChallengeEntities(
         self: *ChallengeSceneManager,
         scene_info: *protocol.SceneInfo,
+        plane_id: u32,
         group_id: u32,
         monster_id: u32,
         event_id: u32,
         generator: *Uid.BaseUidGen(),
     ) !void {
         for (res_config.scene_config.items) |sceneConf| {
-            if (sceneConf.planeID != scene_info.plane_id) continue;
+            if (sceneConf.planeID != plane_id) continue;
             for (sceneConf.monsters.items) |monsConf| {
                 if (monsConf.groupId != group_id) continue;
                 var scene_group = protocol.SceneEntityGroupInfo.init(self.allocator);
-                scene_group.state = 1;
                 scene_group.group_id = group_id;
                 var monster_info = protocol.SceneNpcMonsterInfo.init(self.allocator);
                 monster_info.monster_id = monster_id;
                 monster_info.event_id = event_id;
                 monster_info.world_level = 6;
+                monster_info.has_custom_world_level = true;
                 try scene_group.entity_list.append(.{
                     .entity = .{ .npc_monster = monster_info },
                     .group_id = group_id,
@@ -270,7 +294,6 @@ pub const ChallengeSceneManager = struct {
             for (sceneConf.props.items) |propConf| {
                 if (propConf.groupId != group_id) continue;
                 var scene_group = protocol.SceneEntityGroupInfo.init(self.allocator);
-                scene_group.state = 1;
                 scene_group.group_id = group_id;
                 var prop_info = protocol.ScenePropInfo.init(self.allocator);
                 prop_info.prop_id = propConf.propId;
@@ -297,9 +320,9 @@ pub const ChallengeSceneManager = struct {
         event_id: u32,
         group_id: u32,
     ) !protocol.SceneInfo {
-        var scene_info = try self.createBaseScene(4, avatar_list, plane_id, floor_id, entry_id, world_id);
+        var scene_info = try self.createBaseScene(avatar_list, floor_id, entry_id, world_id);
         var generator = Uid.BaseUidGen().init();
-        try self.addChallengeEntities(&scene_info, group_id, monster_id, event_id, &generator);
+        try self.addChallengeEntities(&scene_info, plane_id, group_id, monster_id, event_id, &generator);
         return scene_info;
     }
     pub fn createPeakScene(
@@ -312,44 +335,9 @@ pub const ChallengeSceneManager = struct {
         event_id: u32,
         group_id: u32,
     ) !protocol.SceneInfo {
-        var scene_info = try self.createBaseScene(4, avatar_list, plane_id, floor_id, entry_id, null);
+        var scene_info = try self.createBaseScene(avatar_list, floor_id, entry_id, null);
         var generator = Uid.BaseUidGen().init();
-        try self.addChallengeEntities(&scene_info, group_id, monster_id, event_id, &generator);
+        try self.addChallengeEntities(&scene_info, plane_id, group_id, monster_id, event_id, &generator);
         return scene_info;
-    }
-};
-pub const MazeMapManager = struct {
-    allocator: Allocator,
-    pub fn init(allocator: Allocator) MazeMapManager {
-        return .{ .allocator = allocator };
-    }
-    pub fn setMazeMapData(
-        self: *MazeMapManager,
-        map_info: *protocol.SceneMapInfo,
-        floor_id: u32,
-    ) !void {
-        var plane_ids_map = std.AutoHashMap(u32, void).init(self.allocator);
-        defer plane_ids_map.deinit();
-        for (map_entrance_config.map_entrance_config.items) |entrConf| {
-            if (entrConf.floor_id == floor_id) {
-                try plane_ids_map.put(entrConf.plane_id, {});
-            }
-        }
-        map_info.maze_group_list = ArrayList(protocol.MazeGroup).init(self.allocator);
-        map_info.maze_prop_list = ArrayList(protocol.MazePropState).init(self.allocator);
-        for (res_config.scene_config.items) |sceneConf| {
-            if (!plane_ids_map.contains(sceneConf.planeID)) continue;
-            for (sceneConf.props.items) |propConf| {
-                try map_info.maze_group_list.append(protocol.MazeGroup{
-                    .destory_monster_config_id_list = ArrayList(u32).init(self.allocator),
-                    .group_id = propConf.groupId,
-                });
-                try map_info.maze_prop_list.append(protocol.MazePropState{
-                    .group_id = propConf.groupId,
-                    .config_id = propConf.instId,
-                    .state = propConf.propState,
-                });
-            }
-        }
     }
 };

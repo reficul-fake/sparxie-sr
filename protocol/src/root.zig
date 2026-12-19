@@ -1,7 +1,144 @@
-pub usingnamespace @import("protocol.pb.zig");
+// Retained business enums and HTTP dispatch are not intermediate game messages.
+const business = @import("protocol.pb.zig");
+pub const Retcode = business.Retcode;
+pub const ChallengeStatus = business.ChallengeStatus;
+pub const ChatType = business.ChatType;
+pub const ExtraLineupType = business.ExtraLineupType;
+pub const MultiPathAvatarType = business.MultiPathAvatarType;
+pub const Dispatch = business.Dispatch;
 pub const ManagedString = @import("protobuf").ManagedString;
+pub const schema = @import("generated/current.pb.zig");
+pub const client = @import("client/root.zig");
 
+// Business producers use the current generated message identities directly.
+pub const Avatar = client.avatar.Avatar;
+pub const AvatarPathData = client.avatar.AvatarPathData;
+pub const AvatarPathSkillTree = client.avatar.AvatarPathSkillTree;
+pub const EquipRelic = client.avatar.EquipRelic;
+pub const GetCurBattleInfoCsReq = client.cur_battle.GetCurBattleInfoCsReq;
+pub const GetCurSceneInfoCsReq = client.scene.GetCurSceneInfoCsReq;
+pub const GetCurLineupDataCsReq = client.lineup.GetCurLineupDataCsReq;
+pub const GetAvatarDataScRsp = client.avatar.GetAvatarDataScRsp;
+pub const AvatarSync = client.player_sync.AvatarSync;
+pub const Equipment = client.bag.Equipment;
+pub const Relic = client.bag.Relic;
+pub const RelicAffix = client.bag.RelicAffix;
+pub const Material = client.bag.Material;
+pub const GetBagScRsp = client.bag.GetBagScRsp;
+pub const LineupInfo = client.lineup.LineupInfo;
+pub const LineupAvatar = client.lineup.LineupAvatar;
+pub const SpBarInfo = client.lineup.SpBarInfo;
+pub const SceneInfo = client.scene.SceneInfo;
+pub const MotionInfo = client.scene.MotionInfo;
+pub const Vector = client.scene.Vector;
+pub const SceneEntityInfo = client.scene.SceneEntityInfo;
+pub const SceneEntityGroupInfo = client.scene.SceneEntityGroupInfo;
+pub const SceneActorInfo = client.scene.SceneActorInfo;
+pub const ScenePropInfo = client.scene.ScenePropInfo;
+pub const SceneNpcMonsterInfo = client.scene.SceneNpcMonsterInfo;
+pub const SceneIdentifier = client.SceneIdentifier;
+pub const BattleAvatar = client.cur_battle.BattleAvatar;
+pub const BattleBuff = client.cur_battle.BattleBuff;
+pub const BattleEventBattleInfo = client.cur_battle.BattleEventBattleInfo;
+pub const SceneBattleInfo = client.cur_battle.SceneBattleInfo;
+pub const SceneMonster = client.cur_battle.SceneMonster;
+pub const SceneMonsterWave = client.cur_battle.SceneMonsterWave;
+pub const SceneMonsterWaveParam = client.cur_battle.SceneMonsterWaveParam;
+pub const BattleTarget = client.cur_battle.BattleTarget;
+pub const BattleTargetList = client.cur_battle.BattleTargetList;
+pub const CurChallenge = client.cur_challenge.CurChallenge;
+pub const ChallengeCurBuffInfo = client.cur_challenge.CurrentBuffInfo;
+pub const ChallengeStoryBuffList = client.cur_challenge.StoryBuffList;
+pub const ChallengeBossBuffList = client.cur_challenge.BossBuffList;
+pub const GetPlayerBoardDataScRsp = client.player_board.GetPlayerBoardDataScRsp;
+pub const DisplayAvatarVec = client.player_board.DisplayAvatarVec;
+pub const DisplayAvatarData = client.player_board.DisplayAvatarData;
+pub const HeadFrameInfo = client.player_board.HeadFrameInfo;
+pub const HeadIconData = client.player_board.HeadIconData;
+pub const Quest = client.quest.Quest;
+pub const GetQuestDataScRsp = client.quest.GetQuestDataScRsp;
+pub const GachaItem = client.gacha_draw.GachaItem;
+pub const Item = client.gacha_draw.Item;
+pub const ItemList = client.gacha_draw.ItemList;
+pub const DoGachaScRsp = client.gacha_draw.DoGachaScRsp;
+pub const AvatarSkillTree = @typeInfo(@TypeOf(@as(BattleAvatar, undefined).skilltree_list.items)).pointer.child;
+pub const GateServer = client.GateServer;
+pub const BattleRelic = @typeInfo(@TypeOf(@as(BattleAvatar, undefined).relic_list.items)).pointer.child;
+
+/// Business command identities; use the target-version mapping for transport IDs.
 pub const CmdID = enum(u16) {
+    CmdGridFightSetMonsterHpRatioCsReq = 8606,
+    // Internal identity: target8445 overlaps legacy HandlePendingActionCsReq.
+    CmdGridFightSetMonsterHpRatioScRsp = 65006,
+    // Same-version GridFight saved recommendation operations.
+    CmdGridFightDeleteGameFormationCsReq = 8559,
+    CmdGridFightDeleteGameFormationScRsp = 8490,
+    CmdGridFightSetGameFormationCsReq = 8513,
+    CmdGridFightSetGameFormationScRsp = 8669,
+
+    // Local aliases from RefreshPetTradeInfo; sender closes NLBAOLFBEGB, wire10091.
+    CmdBlindBoxTradeGetPetTradeInfoCsReq = 65004,
+    CmdBlindBoxTradeGetPetTradeInfoScRsp = 65005,
+    // Reference names match current obfuscated types and native serializer RVAs.
+    CmdBlindBoxGetDataCsReq = 10038,
+    CmdBlindBoxGetDataScRsp = 10059,
+    CmdPetMarbleGetDataCsReq = 10190,
+    CmdPetMarbleGetDataScRsp = 10196,
+    // Business name unrecovered; typed same-version query closes FIJJHJADLLM.
+    CmdLocalQuery10022CsReq = 10022,
+    CmdLocalQuery10022ScRsp = 10023,
+    // Same-version VoracityInvasion module sender and named response registration.
+    CmdGetVoracityInvasionDataCsReq = 10270,
+    CmdGetVoracityInvasionDataScRsp = 10276,
+    // Same-version typed SendTeamTowersGetDataCsReq callback closes response9979.
+    CmdTeamTowersGetDataCsReq = 9958,
+    CmdTeamTowersGetDataScRsp = 9979,
+    // Original protocol names unknown; actual GetDataAsync sender closes TRsp MHFNMBHNPHA.
+    CmdLocalQuery9990CsReq = 9990,
+    CmdLocalQuery9990ScRsp = 9996,
+    // Same-version LimaoNews named senders; response types are closed in generic sends.
+    CmdLimaoNewsGetDataCsReq = 9171,
+    CmdLimaoNewsReportEmployeeCheckRefreshCsReq = 9206,
+    // Internal response value avoids the legacy SubmitIssue response collision at9202.
+    CmdLimaoNewsReportEmployeeCheckRefreshScRsp = 65003,
+    // Local alias from ActivityRebateDataDict; Init explicitly pairs these wire IDs.
+    CmdActivityRebateGetDataCsReq = 10290,
+    CmdActivityRebateGetDataScRsp = 10296,
+    // Original names unknown; actual MFBKEMKDKLO sender has closed TRsp EEOMNBBJDOG.
+    CmdLocalQuery9328CsReq = 9328,
+    CmdLocalQuery9328ScRsp = 9349,
+    // Local online-room request role; concrete same-version named response verified.
+    CmdSocialPlayGetOnlineRoomDataCsReq = 9726,
+    CmdSocialPlayGetOnlineRoomDataScRsp = 9707,
+    // Same-version OnlinePlayRoomModule registration and actual SocialPlay sender.
+    CmdSocialPlayGetDataCsReq = 9641,
+    CmdSocialPlayGetDataScRsp = 9638,
+    // Local 4.5.51 roles; transport IDs always use the explicit gameserver mapping.
+    // Internal PlayerForbid values avoid the legacy enum collision at wire 4113.
+    CmdGetPlayerForbidCsReq = 65000,
+    CmdGetPlayerForbidScRsp = 65001,
+    // Internal Flute request value avoids the legacy response enum at target wire9073.
+    CmdGetFiveDimFluteDataCsReq = 65002,
+    // Local aliases from same-version BlindBoxTradeOrderRepository.RefreshMyOrders.
+    CmdBlindBoxTradeGetMyOrdersCsReq = 10065,
+    CmdBlindBoxTradeGetMyOrdersScRsp = 10073,
+    // ChooseDelivery GetData request role inferred; named response registration verified.
+    CmdChooseDeliveryGetDataCsReq = 9490,
+    CmdChooseDeliveryGetDataScRsp = 9496,
+    // Named request; response role paired by the same-version closed TRsp.
+    CmdFateRinGetDataCsReq = 9894,
+    CmdFateRinGetDataScRsp = 9866,
+    // Local alias from the same-version _OnQueryServerInfo consumer.
+    CmdQueryServerInfoCsReq = 10010,
+    CmdQueryServerInfoScRsp = 10016,
+    CmdGetBadgeInfoCsReq = 7172,
+    CmdGetBadgeInfoScRsp = 7173,
+    CmdCommonRogueQueryCsReq = 5697,
+    CmdCommonRogueQueryScRsp = 5653,
+    CmdGetRogueHandbookDataCsReq = 5684,
+    CmdGetRogueHandbookDataScRsp = 5640,
+    CmdGetRogueCommonDialogueDataCsReq = 5662,
+    CmdGetRogueCommonDialogueDataScRsp = 5614,
     CmdGetActiveActivityDataScRsp = 9558,
     CmdGetActiveActivityDataCsReq = 9568,
     CmdTakeActiveActivityRewardScRsp = 9562,
@@ -753,6 +890,7 @@ pub const CmdID = enum(u16) {
     CmdFiveDimGameDataUpdateScNotify = 2253,
     CmdFiveDimGameTransferScRsp = 2272,
     CmdGetFiveDimGameDataCsReq = 2258,
+    CmdGetFiveDimMoneyDataCsReq = 2274,
     CmdGetFiveDimMoneyDataScRsp = 2252,
     CmdLeaveFiveDimGameCsReq = 2255,
     CmdFiveDimMoneyChangeScNotify = 2251,

@@ -60,6 +60,34 @@ pub fn parseAvatarConfig(root: std.json.Value, allocator: std.mem.Allocator) !Av
     return AvatarConfig{ .avatar_config = avatar_config };
 }
 
+const SkillTreeDocument = struct {
+    avatar_skill_tree: []const struct {
+        PointID: u32,
+        AnchorType: []const u8,
+        AvatarID: u32,
+        Level: u32,
+        MaxLevel: u32,
+    },
+};
+
+pub fn loadSkillTree(allocator: Allocator, path: []const u8) !AvatarSkillTreeConfig {
+    const document = try @import("json_resource.zig").load(SkillTreeDocument, allocator, path);
+    defer document.deinit();
+    var result = AvatarSkillTreeConfig{ .avatar_skill_tree_config = ArrayList(AvatarSkillTree).init(allocator) };
+    errdefer result.deinit();
+    try result.avatar_skill_tree_config.ensureTotalCapacity(document.value.avatar_skill_tree.len);
+    for (document.value.avatar_skill_tree) |row| {
+        result.avatar_skill_tree_config.appendAssumeCapacity(.{
+            .point_id = row.PointID,
+            .anchor_type = try parseAnchorTypeToPointId(row.AnchorType),
+            .avatar_id = row.AvatarID,
+            .level = row.Level,
+            .max_level = row.MaxLevel,
+        });
+    }
+    return result;
+}
+
 pub fn parseAvatarSkillTreeConfig(
     root: std.json.Value,
     allocator: Allocator,

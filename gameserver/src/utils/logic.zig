@@ -5,6 +5,15 @@ pub fn FunMode() type {
     return struct {
         var on_funmode: bool = false;
         var max_Hp: u32 = 0;
+        var avatar_ids = ArrayList(u32).init(std.heap.page_allocator);
+
+        pub fn SetAvatarIDs(ids: []const u32) !void {
+            avatar_ids.clearRetainingCapacity();
+            try avatar_ids.appendSlice(ids);
+        }
+        pub fn GetAvatarIDs() []const u32 {
+            return avatar_ids.items;
+        }
 
         pub fn FunMode() bool {
             return on_funmode;
@@ -78,8 +87,11 @@ pub fn Challenge() type {
 
         pub fn SavePeakLineup(peak_id: u32, list: []const u32) !void {
             var avatar_copy = std.ArrayList(u32).init(std.heap.page_allocator);
+            errdefer avatar_copy.deinit();
             try avatar_copy.appendSlice(list);
-            try saved_peak_lineups.put(peak_id, avatar_copy);
+            const entry = try saved_peak_lineups.getOrPut(peak_id);
+            if (entry.found_existing) entry.value_ptr.deinit();
+            entry.value_ptr.* = avatar_copy;
         }
         pub fn LoadPeakLineup(peak_id: u32) !void {
             if (saved_peak_lineups.get(peak_id)) |saved_list| {
@@ -245,19 +257,33 @@ pub fn Challenge() type {
 
         pub fn SaveStageInfoList(challenge_id: u32, stage_info_list: anytype) !void {
             var stage_list = ArrayList(StageInfo).init(std.heap.page_allocator);
-
+            errdefer {
+                for (stage_list.items) |*stage| stage.lineup.deinit();
+                stage_list.deinit();
+            }
             for (stage_info_list.items) |info| {
                 var avatar_ids = ArrayList(u32).init(std.heap.page_allocator);
-                for (info.lineup.items) |lineup| {
-                    try avatar_ids.append(lineup.id);
-                }
-                try stage_list.append(.{
-                    .lineup = avatar_ids,
-                    .buff_id = info.buff_id,
-                });
+                errdefer avatar_ids.deinit();
+                for (info.lineup.items) |avatar| try avatar_ids.append(avatar.id);
+                try stage_list.append(.{ .lineup = avatar_ids, .buff_id = info.buff_id });
             }
-
-            try stage_map.put(challenge_id, stage_list);
+            const entry = try stage_map.getOrPut(challenge_id);
+            if (entry.found_existing) {
+                for (entry.value_ptr.items) |*stage| stage.lineup.deinit();
+                entry.value_ptr.deinit();
+            }
+            entry.value_ptr.* = stage_list;
+        }
+        pub fn GetStageSelection(challenge_id: u32, stage_index: usize) !struct { ids: []const u32, buff_id: u32 } {
+            if (stage_index >= 3) return error.InvalidChallengeTierceStage;
+            if (stage_map.get(challenge_id)) |stages| {
+                if (stage_index >= stages.items.len) return error.InvalidChallengeTierceStage;
+                const selected = stages.items[stage_index];
+                if (selected.lineup.items.len == 0) return error.EmptyChallengeLineup;
+                return .{ .ids = selected.lineup.items, .buff_id = selected.buff_id };
+            }
+            const defaults = [_][]const u32{ &.{1508}, &.{1509}, &.{1510} };
+            return .{ .ids = defaults[stage_index], .buff_id = 0 };
         }
 
         pub fn LoadStageInfo(challenge_id: u32, stage_index: usize) !void {
@@ -349,24 +375,24 @@ pub fn Banner() type {
             return &StandardBanner;
         }
 
-        pub fn SetStandardBanner() []u32 {
-            return &StandardBanner;
+        pub fn SetStandardBanner(ids: [6]u32) void {
+            StandardBanner = ids;
         }
 
         pub fn GetRateUp() []const u32 {
             return &RateUp;
         }
 
-        pub fn SetRateUp() []u32 {
-            return &RateUp;
+        pub fn SetRateUp(ids: [1]u32) void {
+            RateUp = ids;
         }
 
         pub fn GetRateUpFourStar() []const u32 {
             return &RateUpFourStars;
         }
 
-        pub fn SetRateUpFourStar() []u32 {
-            return &RateUpFourStars;
+        pub fn SetRateUpFourStar(ids: [3]u32) void {
+            RateUpFourStars = ids;
         }
     };
 }

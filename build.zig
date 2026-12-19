@@ -1,5 +1,4 @@
 const std = @import("std");
-const protobuf = @import("protobuf");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
@@ -8,18 +7,6 @@ pub fn build(b: *std.Build) void {
     const dep_opts = .{ .target = target, .optimize = optimize };
 
     const protobuf_dep = b.dependency("protobuf", dep_opts);
-
-    if (std.fs.cwd().access("protocol/StarRail.proto", .{})) {
-        const protoc_step = protobuf.RunProtocStep.create(b, protobuf_dep.builder, target, .{
-            .destination_directory = b.path("protocol/src"),
-            .source_files = &.{
-                "protocol/StarRail.proto",
-            },
-            .include_directories = &.{},
-        });
-
-        b.getInstallStep().dependOn(&protoc_step.step);
-    } else |_| {} // don't invoke protoc if proto definition doesn't exist
 
     const dispatch = b.dependency("dispatch", dep_opts);
     b.installArtifact(dispatch.artifact("dispatch"));
@@ -48,17 +35,27 @@ pub fn build(b: *std.Build) void {
 
     const gameserver_step = b.step("run-gameserver", "Run the game server");
     gameserver_step.dependOn(&gameserver_cmd.step);
-    // "gen-proto"
-    const gen_proto = b.step("gen-proto", "generates zig files from protocol buffer definitions");
-
-    const protoc_step = protobuf.RunProtocStep.create(b, protobuf_dep.builder, target, .{
-        // out directory for the generated zig files
-        .destination_directory = b.path("protocol/src"),
-        .source_files = &.{
-            "protocol/StarRail.proto",
-        },
-        .include_directories = &.{},
+    // Regenerate both formal and business-named types explicitly. Normal builds
+    // consume the generated sources already present in the project.
+    const gen_proto = b.step("gen-proto", "Generate current Zig bindings from the authoritative proto");
+    const proto_tools = b.pathFromRoot(b.option([]const u8, "proto-tools", "Static parser project containing tools/zig_protocol_codegen.py") orelse "../hsr_3.7_real/staic_parse_proto");
+    const proto_input = b.pathFromRoot(b.option([]const u8, "proto", "Authoritative proto input") orelse
+        b.pathJoin(&.{ proto_tools, "output", "proto_4_5_51_all_type_rust.proto" }));
+    const generator = b.addExecutable(.{
+        .name = "protoc-gen-zig",
+        .root_source_file = b.path("protocol/codegen/main.zig"),
+        .target = b.graph.host,
+        .optimize = optimize,
     });
-
-    gen_proto.dependOn(&protoc_step.step);
+    generator.root_module.addImport("protobuf", protobuf_dep.module("protobuf"));
+    const generate = b.addSystemCommand(&.{
+        "uv",      "run",       "--project", proto_tools,                              "--group",   "dev",     "python",   "-B", "-m", "tools.zig_protocol_codegen",
+        "--input", proto_input, "--output",  b.pathFromRoot("protocol/src/generated"), "--package", "current", "--plugin",
+    });
+    generate.addArtifactArg(generator);
+    generate.addArgs(&.{ "--bindings", b.pathFromRoot("protocol/bindings/client.json") });
+    generate.setCwd(.{ .cwd_relative = proto_tools });
+    const format = b.addSystemCommand(&.{ b.graph.zig_exe, "fmt", b.pathFromRoot("protocol/src/generated") });
+    format.step.dependOn(&generate.step);
+    gen_proto.dependOn(&format.step);
 }

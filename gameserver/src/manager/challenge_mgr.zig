@@ -2,7 +2,7 @@ const std = @import("std");
 const protocol = @import("protocol");
 const Session = @import("../Session.zig");
 const Packet = @import("../Packet.zig");
-const Data = @import("../data.zig");
+
 const ConfigManager = @import("../manager/config_mgr.zig");
 const Logic = @import("../utils/logic.zig");
 
@@ -22,6 +22,28 @@ pub const ChallengeManager = struct {
     pub fn init(allocator: std.mem.Allocator) ChallengeManager {
         return ChallengeManager{ .allocator = allocator };
     }
+    // Entry preflight prevents the old builder from publishing zero/stale scene IDs
+    // or indexing an empty configured monster/event list. Queries keep their existing path.
+    pub fn validateChallengeScene(challenge_id: u32, first: bool) !void {
+        for (challenge_config.challenge_config.items) |row| {
+            if (row.id != challenge_id) continue;
+            const entry_id = if (first) row.map_entrance_id else row.map_entrance_id2;
+            const group_id = if (first) row.maze_group_id1 else row.maze_group_id2 orelse return error.MissingChallengeSceneConfig;
+            const monsters = if (first) row.npc_monster_id_list1.items else row.npc_monster_id_list2.items;
+            const events = if (first) row.event_id_list1.items else row.event_id_list2.items;
+            if (entry_id == 0 or group_id == 0 or monsters.len == 0 or events.len == 0)
+                return error.MissingChallengeSceneConfig;
+            for (entrance_config.map_entrance_config.items) |entrance| {
+                if (entrance.id != entry_id) continue;
+                for (maze_config.maze_plane_config.items) |maze| {
+                    if (Logic.contains(&maze.floor_id_list, entrance.floor_id) and
+                        entrance.floor_id != 0 and maze.challenge_plane_id != 0) return;
+                }
+            }
+            return error.MissingChallengeSceneConfig;
+        }
+        return error.MissingChallengeSceneConfig;
+    }
     pub fn createChallenge(
         self: *ChallengeManager,
         challenge_id: u32,
@@ -29,10 +51,10 @@ pub const ChallengeManager = struct {
     ) !protocol.CurChallenge {
         var cur_challenge_info = protocol.CurChallenge.init(self.allocator);
         cur_challenge_info.challenge_id = challenge_id;
-        cur_challenge_info.score_id = if (challenge_id > 20000 and challenge_id < 30000) 40000 else 0;
-        cur_challenge_info.score_two = 0;
-        cur_challenge_info.status = protocol.ChallengeStatus.CHALLENGE_DOING;
-        cur_challenge_info.extra_lineup_type = if (Logic.CustomMode().FirstNode()) protocol.ExtraLineupType.LINEUP_CHALLENGE else protocol.ExtraLineupType.LINEUP_CHALLENGE_2;
+        cur_challenge_info.score_first = if (challenge_id > 20000 and challenge_id < 30000) 40000 else 0;
+        cur_challenge_info.score_second = 0;
+        cur_challenge_info.status = @enumFromInt(@intFromEnum(protocol.ChallengeStatus.CHALLENGE_DOING));
+        cur_challenge_info.extra_lineup_type = @enumFromInt(@intFromEnum(if (Logic.CustomMode().FirstNode()) protocol.ExtraLineupType.LINEUP_CHALLENGE else protocol.ExtraLineupType.LINEUP_CHALLENGE_2));
         if (Logic.CustomMode().FirstNode()) {
             for (challenge_config.challenge_config.items) |challengeConf| {
                 if (challengeConf.id == challenge_id) {
@@ -49,22 +71,22 @@ pub const ChallengeManager = struct {
                                         try story_buff.buff_list.append(challengeConf.maze_buff_id);
                                         try Logic.Challenge().AddBlessing(story_buff.buff_list.items);
                                         cur_challenge_info.stage_info = .{
-                                            .KKNBOACNCON = .{
-                                                .cur_story_buffs = story_buff,
+                                            .mode = .{
+                                                .story = story_buff,
                                             },
                                         };
                                         Logic.Challenge().SetChallengeMode(1);
                                     } else if (challenge_id > 30000) {
                                         var boss_buff = protocol.ChallengeBossBuffList{
                                             .buff_list = ArrayList(u32).init(self.allocator),
-                                            .challenge_boss_const = 1,
+                                            .OMKCOMCNOFP = 1,
                                         };
                                         try boss_buff.buff_list.append(buff_id);
                                         try boss_buff.buff_list.append(challengeConf.maze_buff_id);
                                         try Logic.Challenge().AddBlessing(boss_buff.buff_list.items);
                                         cur_challenge_info.stage_info = .{
-                                            .KKNBOACNCON = .{
-                                                .cur_boss_buffs = boss_buff,
+                                            .mode = .{
+                                                .boss = boss_buff,
                                             },
                                         };
                                         Logic.Challenge().SetChallengeMode(2);
@@ -102,22 +124,22 @@ pub const ChallengeManager = struct {
                                             try story_buff.buff_list.append(buff_id);
                                             try Logic.Challenge().AddBlessing(story_buff.buff_list.items);
                                             cur_challenge_info.stage_info = .{
-                                                .KKNBOACNCON = .{
-                                                    .cur_story_buffs = story_buff,
+                                                .mode = .{
+                                                    .story = story_buff,
                                                 },
                                             };
                                             Logic.Challenge().SetChallengeMode(1);
                                         } else if (challenge_id > 30000) {
                                             var boss_buff = protocol.ChallengeBossBuffList{
                                                 .buff_list = ArrayList(u32).init(self.allocator),
-                                                .challenge_boss_const = 1,
+                                                .OMKCOMCNOFP = 1,
                                             };
                                             try boss_buff.buff_list.append(challengeConf.maze_buff_id);
                                             try boss_buff.buff_list.append(buff_id);
                                             try Logic.Challenge().AddBlessing(boss_buff.buff_list.items);
                                             cur_challenge_info.stage_info = .{
-                                                .KKNBOACNCON = .{
-                                                    .cur_boss_buffs = boss_buff,
+                                                .mode = .{
+                                                    .boss = boss_buff,
                                                 },
                                             };
                                             Logic.Challenge().SetChallengeMode(2);
@@ -151,6 +173,11 @@ pub const ChallengeManager = struct {
     ) !void {
         for (peak_config.challenge_peak.items) |peak| {
             if (peak.id == challenge_peak_id) {
+                if (peak.map_entrance_id == 0 or peak.maze_group_id == 0 or
+                    peak.npc_monster_id_list.items.len == 0 or peak.event_id_list.items.len == 0)
+                {
+                    return error.MissingChallengeSceneConfig;
+                }
                 for (entrance_config.map_entrance_config.items) |entrance| {
                     if (entrance.id == peak.map_entrance_id) {
                         if (buff_id != 0) try Logic.Challenge().AddBlessing(&[_]u32{buff_id});
@@ -170,10 +197,45 @@ pub const ChallengeManager = struct {
                             entrance.plane_id,
                             peak.map_entrance_id,
                         );
+                        return;
                     }
                 }
             }
         }
+        return error.MissingChallengeSceneConfig;
+    }
+    pub fn validateTierceScene(challenge_id: u32, stage_index: u32) !void {
+        if (challenge_id == 0 or stage_index >= 3) return error.InvalidChallengeTierceStage;
+        for (challenge_tierce.challenge_tierce.items) |tierce| {
+            if (tierce.id != challenge_id) continue;
+            for (challenge_config.challenge_config.items) |row| {
+                if (row.id != challenge_id - 1) continue;
+                const monsters = switch (stage_index) {
+                    0 => row.npc_monster_id_list1.items,
+                    1 => row.npc_monster_id_list2.items,
+                    2 => tierce.npc_monster_id_list.items,
+                    else => unreachable,
+                };
+                const events = switch (stage_index) {
+                    0 => row.event_id_list1.items,
+                    1 => row.event_id_list2.items,
+                    2 => tierce.event_id_list.items,
+                    else => unreachable,
+                };
+                if (monsters.len == 0 or events.len == 0) return error.MissingChallengeSceneConfig;
+                // Preserve the original Tierce start's entrance/group policy.
+                if (row.map_entrance_id == 0 or row.maze_group_id1 == 0) return error.MissingChallengeSceneConfig;
+                for (entrance_config.map_entrance_config.items) |entrance| {
+                    if (entrance.id != row.map_entrance_id) continue;
+                    for (maze_config.maze_plane_config.items) |maze| {
+                        if (entrance.floor_id != 0 and maze.challenge_plane_id != 0 and
+                            Logic.contains(&maze.floor_id_list, entrance.floor_id)) return;
+                    }
+                }
+                return error.MissingChallengeSceneConfig;
+            }
+        }
+        return error.MissingChallengeSceneConfig;
     }
     pub fn createChallengeTierce(
         self: *ChallengeManager,
@@ -182,8 +244,8 @@ pub const ChallengeManager = struct {
         stage_index: u32,
         buff_id: u32,
         lineup: protocol.LineupInfo,
-    ) !protocol.ChallengeTierceChallengeInfo {
-        var challenge_tierce_info = protocol.ChallengeTierceChallengeInfo.init(self.allocator);
+    ) !protocol.client.challenge.TierceChallengeInfo {
+        var challenge_tierce_info = protocol.client.challenge.TierceChallengeInfo.init(self.allocator);
         challenge_tierce_info.challenge_id = challenge_id;
         challenge_tierce_info.is_single_stage = is_single_stage;
         try challenge_tierce_info.lineup_list.append(lineup);
@@ -262,16 +324,5 @@ pub const ChallengeManager = struct {
 };
 
 pub fn deinitCurChallenge(challenge: *protocol.CurChallenge) void {
-    if (challenge.stage_info) |*stage_info| {
-        if (stage_info.KKNBOACNCON) |*union_val| {
-            switch (union_val.*) {
-                .cur_story_buffs => |*story_buffs| {
-                    story_buffs.buff_list.deinit();
-                },
-                .cur_boss_buffs => |*boss_buffs| {
-                    boss_buffs.buff_list.deinit();
-                },
-            }
-        }
-    }
+    challenge.deinit();
 }

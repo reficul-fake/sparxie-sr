@@ -51,6 +51,9 @@ pub const SavedValues = struct {
     saved_values: ArrayList(Values),
 
     pub fn deinit(self: *SavedValues) void {
+        for (self.saved_values.items) |value| {
+            if (value.name) |name| self.saved_values.allocator.free(name);
+        }
         self.saved_values.deinit();
     }
 };
@@ -66,14 +69,49 @@ pub const FloorSavedValuesConfig = struct {
     }
 };
 
+pub const MissionGroup = struct {
+    group_id: u32,
+    main_mission_id: u32,
+    load_on_initial: bool,
+};
+
+fn copyMissionGroups(allocator: Allocator, source: []const MissionGroup) !ArrayList(MissionGroup) {
+    for (source, 0..) |group, i| {
+        if (group.group_id == 0 or group.main_mission_id == 0 or (i != 0 and group.group_id <= source[i - 1].group_id)) return error.InvalidMissionGroup;
+    }
+    var result = ArrayList(MissionGroup).init(allocator);
+    errdefer result.deinit();
+    try result.appendSlice(source);
+    return result;
+}
+
+fn compareMission(key: u32, value: u32) std.math.Order {
+    return std.math.order(key, value);
+}
+
 pub const ResConfig = struct {
     planeID: u32,
     entryID: u32,
     props: ArrayList(Props),
     monsters: ArrayList(Monsters),
     teleports: ArrayList(Teleports),
+    client_only_groups: ?ArrayList(u32) = null,
+    mission_groups: ?ArrayList(MissionGroup) = null,
+
+    /// Use the sorted main IDs published by the simulator's mission-data reply.
+    pub fn retiredMissionGroups(self: *const ResConfig, allocator: Allocator, finished_main_ids: []const u32) !ArrayList(u32) {
+        var retired = ArrayList(u32).init(allocator);
+        errdefer retired.deinit();
+        const groups = self.mission_groups orelse return retired;
+        for (groups.items) |group| {
+            if (!group.load_on_initial and std.sort.binarySearch(u32, finished_main_ids, group.main_mission_id, compareMission) != null) try retired.append(group.group_id);
+        }
+        return retired;
+    }
 
     pub fn deinit(self: *ResConfig) void {
+        if (self.mission_groups) |*groups| groups.deinit();
+        if (self.client_only_groups) |*groups| groups.deinit();
         self.props.deinit();
         self.monsters.deinit();
         self.teleports.deinit();
@@ -110,8 +148,54 @@ pub const SceneAnchorConfig = struct {
     }
 };
 
+const SceneDocument = struct {
+    scene_config: []const struct {
+        planeID: u32,
+        entryID: u32,
+        props: []const Props,
+        monsters: []const Monsters,
+        teleports: []const Teleports,
+        client_only_groups: []const u32 = &.{},
+        mission_groups: []const MissionGroup = &.{},
+    },
+};
+
+pub fn loadSceneConfig(allocator: Allocator, path: []const u8) !SceneConfig {
+    const document = try @import("json_resource.zig").load(SceneDocument, allocator, path);
+    defer document.deinit();
+    var result = SceneConfig{ .scene_config = ArrayList(ResConfig).init(allocator) };
+    errdefer result.deinit();
+    try result.scene_config.ensureTotalCapacity(document.value.scene_config.len);
+    for (document.value.scene_config) |row| {
+        var scene = ResConfig{
+            .planeID = row.planeID,
+            .entryID = row.entryID,
+            .props = ArrayList(Props).init(allocator),
+            .monsters = ArrayList(Monsters).init(allocator),
+            .teleports = ArrayList(Teleports).init(allocator),
+        };
+        errdefer scene.deinit();
+        if (row.client_only_groups.len != 0) {
+            scene.client_only_groups = ArrayList(u32).init(allocator);
+            try scene.client_only_groups.?.appendSlice(row.client_only_groups);
+        }
+        if (row.mission_groups.len != 0) {
+            scene.mission_groups = try copyMissionGroups(allocator, row.mission_groups);
+        }
+        try scene.props.appendSlice(row.props);
+        try scene.monsters.appendSlice(row.monsters);
+        try scene.teleports.appendSlice(row.teleports);
+        result.scene_config.appendAssumeCapacity(scene);
+    }
+    return result;
+}
+
 pub fn parseAnchor(root: std.json.Value, allocator: Allocator) anyerror!SceneConfig {
     var res_config = ArrayList(ResConfig).init(allocator);
+    errdefer {
+        for (res_config.items) |*row| row.deinit();
+        res_config.deinit();
+    }
     for (root.object.get("scene_config").?.array.items) |res_json| {
         var res = ResConfig{
             .planeID = @intCast(res_json.object.get("planeID").?.integer),
@@ -120,6 +204,16 @@ pub fn parseAnchor(root: std.json.Value, allocator: Allocator) anyerror!SceneCon
             .monsters = ArrayList(Monsters).init(allocator),
             .teleports = ArrayList(Teleports).init(allocator),
         };
+        errdefer res.deinit();
+        if (res_json.object.get("mission_groups")) |groups| {
+            const parsed = try std.json.parseFromValue([]const MissionGroup, allocator, groups, .{});
+            defer parsed.deinit();
+            res.mission_groups = try copyMissionGroups(allocator, parsed.value);
+        }
+        if (res_json.object.get("client_only_groups")) |groups| {
+            res.client_only_groups = ArrayList(u32).init(allocator);
+            for (groups.array.items) |id| try res.client_only_groups.?.append(@intCast(id.integer));
+        }
         for (res_json.object.get("props").?.array.items) |scene_prop| {
             var prop = Props{
                 .groupId = @intCast(scene_prop.object.get("groupId").?.integer),

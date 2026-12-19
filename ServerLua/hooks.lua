@@ -1,0 +1,3 @@
+-- General server hooks. This file is checked once a second and reloaded after edits.
+-- Register here or server.load("my_experiment.lua"). Defaults leave native behavior intact.
+-- See ServerLua/README.md; client Windy scripts still belong in Lua/.

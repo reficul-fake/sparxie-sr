@@ -1,21 +1,7 @@
 const std = @import("std");
-const ConfigManager = @import("./manager/config_mgr.zig");
 
 // Avatar group
-pub var EnhanceAvatarID = [_]u32{ 1005, 1006, 1205, 1212, 1306, 1307, 1306, 1102, 1217, 1310, 1004 };
-
 pub var AllAvatars: []const u32 = &.{};
-
-pub var AvatarSkinMap = [_]struct {
-    avatar_id: u32,
-    skin_id: u32,
-}{
-    .{ .avatar_id = 1001, .skin_id = 1100101 },
-    .{ .avatar_id = 1303, .skin_id = 1130301 },
-    .{ .avatar_id = 1310, .skin_id = 1131001 },
-    .{ .avatar_id = 1415, .skin_id = 1141501 },
-    .{ .avatar_id = 1407, .skin_id = 1140701 },
-};
 
 // Battle group
 pub const IgnoreBattle = [_]u32{ 1509, 1504, 1501, 1414, 1405, 1404, 1225, 1321, 1314, 1312, 1305, 1302, 1217, 1108 };

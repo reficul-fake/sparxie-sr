@@ -67,6 +67,7 @@ pub const ChallengePeakConfig = struct {
         for (self.challenge_peak.items) |*challenge| {
             challenge.npc_monster_id_list.deinit();
             challenge.event_id_list.deinit();
+            challenge.tag_list.deinit();
         }
         self.challenge_peak.deinit();
     }
@@ -79,6 +80,7 @@ pub const ChallengeTierceConfig = struct {
         for (self.challenge_tierce.items) |*challenge| {
             challenge.npc_monster_id_list.deinit();
             challenge.event_id_list.deinit();
+            challenge.target_id.deinit();
         }
         self.challenge_tierce.deinit();
     }
@@ -149,14 +151,17 @@ pub fn parseChallengePeakConfig(root: std.json.Value, allocator: Allocator) anye
             .npc_monster_id_list = ArrayList(u32).init(allocator),
             .event_id_list = ArrayList(u32).init(allocator),
             .tag_list = ArrayList(u32).init(allocator),
-            .map_entrance_id = @intCast(challenge_json.object.get("MapEntranceID").?.integer),
-            .maze_group_id = @intCast(challenge_json.object.get("MazeGroupID").?.integer),
+            .map_entrance_id = if (challenge_json.object.get("MapEntranceID")) |value| @intCast(value.integer) else 0,
+            .maze_group_id = if (challenge_json.object.get("MazeGroupID")) |value| @intCast(value.integer) else 0,
         };
         for (challenge_json.object.get("TagList").?.array.items) |tag| {
             try challenge.tag_list.append(@intCast(tag.integer));
         }
-        for (challenge_json.object.get("NpcMonsterIDList").?.array.items) |npc| {
-            try challenge.npc_monster_id_list.append(@intCast(npc.integer));
+        // These simulator-only scene parameters are absent in the decoded 4.5.51 table.
+        if (challenge_json.object.get("NpcMonsterIDList")) |monsters| {
+            for (monsters.array.items) |npc| {
+                try challenge.npc_monster_id_list.append(@intCast(npc.integer));
+            }
         }
         for (challenge_json.object.get("EventIDList").?.array.items) |event| {
             try challenge.event_id_list.append(@intCast(event.integer));

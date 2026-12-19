@@ -15,6 +15,8 @@ pub const std_options = std.Options{
 };
 
 pub fn main() !void {
+    // Zig diagnostics (including FormatMessageW errors) are emitted as UTF-8.
+    if (builtin.os.tag == .windows) _ = std.os.windows.kernel32.SetConsoleOutputCP(65001);
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     const allocator = gpa.allocator();
 

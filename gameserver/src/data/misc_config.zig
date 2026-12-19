@@ -24,6 +24,7 @@ pub const Tutorial = struct {
 
 pub const Activity = struct {
     activity_module_list: ArrayList(u32),
+    resident_module_list: ArrayList(u32),
     activity_id: u32,
     panel_id: ?u32,
 };
@@ -95,6 +96,7 @@ pub const ActivityConfig = struct {
     pub fn deinit(self: *ActivityConfig) void {
         for (self.activity_config.items) |*activity| {
             activity.activity_module_list.deinit();
+            activity.resident_module_list.deinit();
         }
         self.activity_config.deinit();
     }
@@ -206,22 +208,27 @@ pub fn parseTutorialConfig(root: std.json.Value, allocator: Allocator) anyerror!
 }
 
 pub fn parseActivityConfig(root: std.json.Value, allocator: Allocator) anyerror!ActivityConfig {
-    var activity_config = ArrayList(Activity).init(allocator);
+    var result = ActivityConfig{ .activity_config = ArrayList(Activity).init(allocator) };
+    errdefer result.deinit();
     for (root.object.get("activity_config").?.array.items) |activity_json| {
         var activity = Activity{
             //.panel_id = @intCast(activity_json.object.get("ActivityPanelID").?.integer),
             .panel_id = if (activity_json.object.get("ActivityPanelID")) |val| @intCast(val.integer) else null,
             .activity_module_list = ArrayList(u32).init(allocator),
+            .resident_module_list = ArrayList(u32).init(allocator),
             .activity_id = @intCast(activity_json.object.get("ActivityID").?.integer),
         };
+        errdefer activity.activity_module_list.deinit();
+        errdefer activity.resident_module_list.deinit();
         for (activity_json.object.get("ActivityModuleIDList").?.array.items) |id| {
             try activity.activity_module_list.append(@intCast(id.integer));
         }
-        try activity_config.append(activity);
+        if (activity_json.object.get("ResidentModuleList")) |resident| {
+            for (resident.array.items) |id| try activity.resident_module_list.append(@intCast(id.integer));
+        }
+        try result.activity_config.append(activity);
     }
-    return ActivityConfig{
-        .activity_config = activity_config,
-    };
+    return result;
 }
 
 pub fn parseMapEntranceConfig(root: std.json.Value, allocator: Allocator) anyerror!MapEntranceConfig {

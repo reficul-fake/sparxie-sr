@@ -1,15 +1,12 @@
 const commandhandler = @import("../command.zig");
 const std = @import("std");
 const Session = @import("../Session.zig");
-const protocol = @import("protocol");
-const LineupManager = @import("../manager/lineup_mgr.zig");
-const SceneManager = @import("../manager/scene_mgr.zig");
+const Scene = @import("../services/scene.zig");
 
 const Allocator = std.mem.Allocator;
-const CmdID = protocol.CmdID;
 
 pub fn handle(session: *Session, args: []const u8, allocator: Allocator) !void {
-    var arg_iter = std.mem.splitSequence(u8, args, " ");
+    var arg_iter = std.mem.tokenizeAny(u8, args, " ");
     const entry_id_str = arg_iter.next() orelse {
         try commandhandler.sendMessage(session, "Error: Missing arguments.\nUsage: /tp <entry_id> [plane_id] [floor_id]", allocator);
         return;
@@ -32,27 +29,23 @@ pub fn handle(session: *Session, args: []const u8, allocator: Allocator) !void {
             return;
         };
     }
-    var tp_msg = try std.fmt.allocPrint(allocator, "Teleporting to entry ID: {d}", .{entry_id});
-    if (plane_id) |pid| {
-        tp_msg = try std.fmt.allocPrint(allocator, "{s}, plane ID: {d}", .{ tp_msg, pid });
-    }
-    if (floor_id) |fid| {
-        tp_msg = try std.fmt.allocPrint(allocator, "{s}, floor ID: {d}", .{ tp_msg, fid });
-    }
-
-    try commandhandler.sendMessage(session, std.fmt.allocPrint(allocator, "Teleporting to entry ID: {d} {any} {any}\n", .{ entry_id, plane_id, floor_id }) catch "Error formatting message", allocator);
-
-    var planeID: u32 = 0;
-    var floorID: u32 = 0;
-    if (plane_id) |pid| planeID = pid;
-    if (floor_id) |fid| floorID = fid;
-    var scene_manager = SceneManager.SceneManager.init(allocator);
-    const scene_info = try scene_manager.createScene(planeID, floorID, entry_id, 0);
-    var lineup_mgr = LineupManager.LineupManager.init(allocator);
-    const lineup = try lineup_mgr.createLineup();
-    try session.send(CmdID.CmdEnterSceneByServerScNotify, protocol.EnterSceneByServerScNotify{
-        .reason = protocol.EnterSceneReason.ENTER_SCENE_REASON_NONE,
-        .lineup = lineup,
-        .scene = scene_info,
+    const entrance = for (session.game_config_cache.map_entrance_config.map_entrance_config.items) |row| {
+        if (row.id == entry_id) break row;
+    } else {
+        try commandhandler.sendMessage(session, "Error: Unknown scene entry.", allocator);
+        return;
+    };
+    var relocation = try Scene.prepareRelocation(session, allocator, .{
+        .plane_id = plane_id orelse entrance.plane_id,
+        .entry_id = entry_id,
+        .teleport_id = 0,
+        .scene_identifier = .{ .floor_id = floor_id orelse entrance.floor_id },
     });
+    defer relocation.deinit();
+    try Scene.publishRelocation(session, &relocation);
+    const message = try std.fmt.allocPrint(allocator, "Teleported to entry ID: {d}, plane ID: {d}, floor ID: {d}", .{
+        entry_id, relocation.state.plane_id, relocation.state.scene_identifier.floor_id,
+    });
+    defer allocator.free(message);
+    try commandhandler.sendMessage(session, message, allocator);
 }

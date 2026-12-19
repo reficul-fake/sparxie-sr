@@ -3,8 +3,7 @@ const std = @import("std");
 const Session = @import("../Session.zig");
 const Config = @import("../data/stage_config.zig");
 const ConfigManager = @import("../manager/config_mgr.zig");
-const LineupManager = @import("../manager/lineup_mgr.zig");
-const AvatatarManager = @import("../manager/avatar_mgr.zig");
+
 const Logic = @import("../utils/logic.zig");
 
 const Allocator = std.mem.Allocator;
@@ -30,17 +29,17 @@ pub fn FunMode(session: *Session, input: []const u8, allocator: Allocator) !void
                 const id = switch (avatarConf.id) {
                     8001...8010 => if (!picked_mc) blk: {
                         picked_mc = true;
-                        break :blk AvatatarManager.mc_id;
+                        break :blk session.game_config_cache.game_config.avatarProfile().main_character;
                     } else continue,
                     1224, 1001 => if (!picked_m7th) blk: {
                         picked_m7th = true;
-                        break :blk AvatatarManager.m7th;
+                        break :blk session.game_config_cache.game_config.avatarProfile().march_7th;
                     } else continue,
                     else => avatarConf.id,
                 };
                 try ids.append(id);
             }
-            try LineupManager.getFunModeAvatarID(ids.items);
+            try Logic.FunMode().SetAvatarIDs(ids.items);
             try commandhandler.sendMessage(session, "Fun mode ON\n", allocator);
         } else if (std.mem.eql(u8, subcmd, "off")) {
             Logic.FunMode().SetFunMode(false);
@@ -102,72 +101,50 @@ pub fn setGachaCommand(session: *Session, args: []const u8, allocator: Allocator
     }
 }
 
-fn standard(session: *Session, arg_iter: *std.mem.SplitIterator(u8, .sequence), allocator: Allocator) !void {
-    var avatar_ids: [6]u32 = undefined;
-    var count: usize = 0;
-    while (count < 6) {
-        if (arg_iter.next()) |avatar_id_str| {
-            const id = std.fmt.parseInt(u32, avatar_id_str, 10) catch {
-                return sendErrorMessage(session, "Error: Invalid avatar ID. Please provide a valid unsigned 32-bit integer.", allocator);
-            };
-            if (!isValidAvatarId(id)) {
-                return sendErrorMessage(session, "Error: Invalid Avatar ID format.", allocator);
-            }
-            avatar_ids[count] = id;
-            count += 1;
-        } else {
-            break;
+fn parseBannerAvatarIDs(comptime count: usize, session: *Session, args: *std.mem.SplitIterator(u8, .sequence), allocator: Allocator) !?[count]u32 {
+    var ids: [count]u32 = undefined;
+    var used: usize = 0;
+    while (used < count) {
+        const text = args.next() orelse break;
+        const id = std.fmt.parseInt(u32, text, 10) catch {
+            try sendErrorMessage(session, "Error: Invalid avatar ID. Please provide a valid unsigned 32-bit integer.", allocator);
+            return null;
+        };
+        if (!isValidAvatarId(id)) {
+            try sendErrorMessage(session, "Error: Invalid Avatar ID format.", allocator);
+            return null;
         }
+        ids[used] = id;
+        used += 1;
     }
-    if (arg_iter.next() != null or count != 6) {
-        return sendErrorMessage(session, "Error: You must provide exactly 6 avatar IDs.", allocator);
+    if (args.next() != null or used != count) {
+        const message = try std.fmt.allocPrint(allocator, "Error: You must provide exactly {d} avatar IDs.", .{count});
+        defer allocator.free(message);
+        try sendErrorMessage(session, message, allocator);
+        return null;
     }
-    @memcpy(Logic.Banner().SetStandardBanner(), &avatar_ids);
+    return ids;
+}
+
+fn standard(session: *Session, arg_iter: *std.mem.SplitIterator(u8, .sequence), allocator: Allocator) !void {
+    const avatar_ids = (try parseBannerAvatarIDs(6, session, arg_iter, allocator)) orelse return;
+    Logic.Banner().SetStandardBanner(avatar_ids);
     const msg = try std.fmt.allocPrint(allocator, "Set standard banner ID to: {d}, {d}, {d}, {d}, {d}, {d}", .{ avatar_ids[0], avatar_ids[1], avatar_ids[2], avatar_ids[3], avatar_ids[4], avatar_ids[5] });
+    defer allocator.free(msg);
     try commandhandler.sendMessage(session, msg, allocator);
 }
 fn gacha4Stars(session: *Session, arg_iter: *std.mem.SplitIterator(u8, .sequence), allocator: Allocator) !void {
-    var avatar_ids: [3]u32 = undefined;
-    var count: usize = 0;
-    while (count < 3) {
-        if (arg_iter.next()) |avatar_id_str| {
-            const id = std.fmt.parseInt(u32, avatar_id_str, 10) catch {
-                return sendErrorMessage(session, "Error: Invalid avatar ID. Please provide a valid unsigned 32-bit integer.", allocator);
-            };
-            if (!isValidAvatarId(id)) {
-                return sendErrorMessage(session, "Error: Invalid Avatar ID format.", allocator);
-            }
-            avatar_ids[count] = id;
-            count += 1;
-        } else {
-            break;
-        }
-    }
-    if (arg_iter.next() != null or count != 3) {
-        return sendErrorMessage(session, "Error: You must provide exactly 3 avatar IDs.", allocator);
-    }
-    @memcpy(Logic.Banner().SetRateUpFourStar(), &avatar_ids);
+    const avatar_ids = (try parseBannerAvatarIDs(3, session, arg_iter, allocator)) orelse return;
+    Logic.Banner().SetRateUpFourStar(avatar_ids);
     const msg = try std.fmt.allocPrint(allocator, "Set 4 star rate up ID to: {d}, {d}, {d}", .{ avatar_ids[0], avatar_ids[1], avatar_ids[2] });
+    defer allocator.free(msg);
     try commandhandler.sendMessage(session, msg, allocator);
 }
 fn gacha5Stars(session: *Session, arg_iter: *std.mem.SplitIterator(u8, .sequence), allocator: Allocator) !void {
-    var avatar_ids: [1]u32 = undefined;
-    if (arg_iter.next()) |avatar_id_str| {
-        const id = std.fmt.parseInt(u32, avatar_id_str, 10) catch {
-            return sendErrorMessage(session, "Error: Invalid avatar ID. Please provide a valid unsigned 32-bit integer.", allocator);
-        };
-        if (!isValidAvatarId(id)) {
-            return sendErrorMessage(session, "Error: Invalid Avatar ID format.", allocator);
-        }
-        avatar_ids[0] = id;
-    } else {
-        return sendErrorMessage(session, "Error: You must provide a rate-up avatar ID.", allocator);
-    }
-    if (arg_iter.next() != null) {
-        return sendErrorMessage(session, "Error: Only one rate-up avatar ID is allowed.", allocator);
-    }
-    @memcpy(Logic.Banner().SetRateUp(), &avatar_ids);
+    const avatar_ids = (try parseBannerAvatarIDs(1, session, arg_iter, allocator)) orelse return;
+    Logic.Banner().SetRateUp(avatar_ids);
     const msg = try std.fmt.allocPrint(allocator, "Set rate up ID to: {d}", .{avatar_ids[0]});
+    defer allocator.free(msg);
     try commandhandler.sendMessage(session, msg, allocator);
 }
 fn sendErrorMessage(session: *Session, message: []const u8, allocator: Allocator) !void {

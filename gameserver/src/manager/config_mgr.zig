@@ -1,9 +1,4 @@
 const std = @import("std");
-const protocol = @import("protocol");
-const Session = @import("../session.zig");
-const Packet = @import("../Packet.zig");
-
-const AvatarManager = @import("../manager/avatar_mgr.zig");
 
 pub const GameConfig = @import("../data/game_config.zig");
 pub const StageConfig = @import("../data/stage_config.zig");
@@ -11,6 +6,11 @@ pub const ChallengeConfig = @import("../data/challenge_config.zig");
 pub const MiscConfig = @import("../data/misc_config.zig");
 pub const ResConfig = @import("../data/res_config.zig");
 pub const AvatarConfig = @import("../data/avatar_config.zig");
+pub const TrialState = @import("../TrialState.zig");
+pub const SceneBattleConfig = @import("../SceneBattleConfig.zig");
+pub const MissionCompletion = @import("../MissionCompletion.zig");
+pub const VideoVersionKeys = @import("../VideoVersionKeys.zig");
+pub const GridFightConfig = @import("../GridFightConfig.zig");
 
 const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;
@@ -24,6 +24,11 @@ pub const GameConfigCache = struct {
     saved_values_config: ResConfig.FloorSavedValuesConfig,
     avatar_skill_config: AvatarConfig.AvatarSkillTreeConfig,
     avatar_config: AvatarConfig.AvatarConfig,
+    trial_config: ?TrialState = null,
+    scene_battle_config: ?SceneBattleConfig = null,
+    mission_completion: ?MissionCompletion = null,
+    video_version_keys: ?VideoVersionKeys = null,
+    grid_fight_config: ?GridFightConfig = null,
     map_entrance_config: MiscConfig.MapEntranceConfig,
     maze_config: MiscConfig.MazePlaneConfig,
     stage_config: StageConfig.StageConfig,
@@ -42,28 +47,48 @@ pub const GameConfigCache = struct {
     buff_info_config: MiscConfig.TextMapConfig,
 
     pub fn init(allocator: Allocator) !GameConfigCache {
+        var bundle = try @import("../data/resource_bundle.zig").init(allocator, "resources/resource.bin");
+        defer bundle.deinit();
+        try bundle.activate();
+
         var game_cfg = try loadConfig(GameConfig.GameConfig, GameConfig.parseConfig, allocator, "config.json");
         errdefer game_cfg.deinit();
 
-        var res_cfg = try loadConfig(ResConfig.SceneConfig, ResConfig.parseAnchor, allocator, "resources/res.json");
+        var res_cfg = try ResConfig.loadSceneConfig(allocator, "resources/res.json");
         errdefer res_cfg.deinit();
 
         var saved_values_cfg = try loadConfig(ResConfig.FloorSavedValuesConfig, ResConfig.parseFloorSavedValuesConfig, allocator, "resources/FloorSavedValuesConfig.json");
         errdefer saved_values_cfg.deinit();
 
-        var avatar_skill_cfg = try loadConfig(AvatarConfig.AvatarSkillTreeConfig, AvatarConfig.parseAvatarSkillTreeConfig, allocator, "resources/AvatarSkillTreeConfig.json");
+        var avatar_skill_cfg = try AvatarConfig.loadSkillTree(allocator, "resources/AvatarSkillTreeConfig.json");
         errdefer avatar_skill_cfg.deinit();
 
         var avatar_cfg = try loadConfig(AvatarConfig.AvatarConfig, AvatarConfig.parseAvatarConfig, allocator, "resources/AvatarConfig.json");
         errdefer avatar_cfg.deinit();
 
+        var trial_cfg = try TrialState.load(allocator, "resources/TrialAvatarConfig.json");
+        errdefer trial_cfg.deinit();
+
+        var scene_battle_cfg = try SceneBattleConfig.load(allocator, "resources/SceneBattleConfig.json");
+        errdefer scene_battle_cfg.deinit();
+
+        var mission_completion = try MissionCompletion.load(allocator, "resources/MissionCompletionConfig.json");
+        errdefer mission_completion.deinit();
+
+        var video_version_keys = try VideoVersionKeys.load(allocator, "resources/VideoVersionKeyConfig.json");
+        errdefer video_version_keys.deinit();
+
+        var grid_fight_config = try GridFightConfig.load(allocator, "resources/GridFightSeasonModule.json", "resources/GridFightDivisionInfo.json");
+        grid_fight_config.bootstrap.?.test_mode = game_cfg.grid_fight_test_mode;
+
         var map_entr_cfg = try loadConfig(MiscConfig.MapEntranceConfig, MiscConfig.parseMapEntranceConfig, allocator, "resources/MapEntrance.json");
         errdefer map_entr_cfg.deinit();
+        try validateSceneSpawn(game_cfg.scene_spawn.?, map_entr_cfg, res_cfg);
 
         var maze_cfg = try loadConfig(MiscConfig.MazePlaneConfig, MiscConfig.parseMazePlaneConfig, allocator, "resources/MazePlane.json");
         errdefer maze_cfg.deinit();
 
-        var stage_cfg = try loadConfig(StageConfig.StageConfig, StageConfig.parseStageConfig, allocator, "resources/StageConfig.json");
+        var stage_cfg = try StageConfig.load(allocator, "resources/StageConfig.json");
         errdefer stage_cfg.deinit();
 
         var anchor_cfg = try loadConfig(ResConfig.SceneAnchorConfig, ResConfig.parseAnchorConfig, allocator, "resources/Anchor.json");
@@ -89,6 +114,7 @@ pub const GameConfigCache = struct {
 
         var activity_cfg = try loadConfig(MiscConfig.ActivityConfig, MiscConfig.parseActivityConfig, allocator, "resources/ActivityConfig.json");
         errdefer activity_cfg.deinit();
+        try @import("../ActivitySchedule.zig").validate(&activity_cfg, game_cfg.activity_schedules);
 
         var main_mission_cfg = try loadConfig(MiscConfig.MainMissionConfig, MiscConfig.parseMainMissionConfig, allocator, "resources/MainMission.json");
         errdefer main_mission_cfg.deinit();
@@ -104,6 +130,7 @@ pub const GameConfigCache = struct {
 
         var buff_info_cfg = try loadConfig(MiscConfig.TextMapConfig, MiscConfig.parseTextMapConfig, allocator, "resources/BuffInfoConfig.json");
         errdefer buff_info_cfg.deinit(allocator);
+        bundle.flush() catch |err| std.log.warn("Could not write resources/resource.bin: {s}", .{@errorName(err)});
         return .{
             .allocator = allocator,
             .game_config = game_cfg,
@@ -111,6 +138,11 @@ pub const GameConfigCache = struct {
             .saved_values_config = saved_values_cfg,
             .avatar_skill_config = avatar_skill_cfg,
             .avatar_config = avatar_cfg,
+            .trial_config = trial_cfg,
+            .scene_battle_config = scene_battle_cfg,
+            .mission_completion = mission_completion,
+            .video_version_keys = video_version_keys,
+            .grid_fight_config = grid_fight_config,
             .map_entrance_config = map_entr_cfg,
             .maze_config = maze_cfg,
             .stage_config = stage_cfg,
@@ -130,11 +162,21 @@ pub const GameConfigCache = struct {
         };
     }
     pub fn deinit(self: *GameConfigCache) void {
+        if (self.grid_fight_config) |*value| value.deinit();
+        self.grid_fight_config = null;
         self.game_config.deinit();
         self.res_config.deinit();
         self.saved_values_config.deinit();
         self.avatar_skill_config.deinit();
         self.avatar_config.deinit();
+        if (self.trial_config) |*trials| trials.deinit();
+        if (self.scene_battle_config) |*value| value.deinit();
+        self.scene_battle_config = null;
+        if (self.mission_completion) |*value| value.deinit();
+        self.mission_completion = null;
+        if (self.video_version_keys) |*value| value.deinit();
+        self.video_version_keys = null;
+        self.trial_config = null;
         self.map_entrance_config.deinit();
         self.maze_config.deinit();
         self.stage_config.deinit();
@@ -171,21 +213,28 @@ pub fn initGameGlobals(main_allocator: Allocator) !void {
     }
     Data.AllAvatars = try all.toOwnedSlice();
     Data.AvatarList = try four_star.toOwnedSlice();
-    const configs = &global_game_config_cache.game_config.avatar_config.items;
-    for (configs.*) |config| {
-        if (config.id >= 8001) {
-            AvatarManager.mc_id = config.id;
-            AvatarManager.gender = if (config.id % 2 == 0) 2 else 1;
-        }
-    }
 }
 pub fn deinitGameGlobals() void {
     global_game_config_cache.deinit();
+    global_main_allocator.free(Data.AllAvatars);
+    global_main_allocator.free(Data.AvatarList);
+    Data.AllAvatars = &.{};
+    Data.AvatarList = &.{};
 }
 
 pub fn UpdateGameConfig() !void {
+    try UpdateGameConfigFrom("config.json");
+}
+pub fn UpdateGameConfigFrom(path: []const u8) !void {
+    var next = try loadConfig(GameConfig.GameConfig, GameConfig.parseConfig, global_main_allocator, path);
+    errdefer next.deinit();
+    try validateSceneSpawn(next.scene_spawn.?, global_game_config_cache.map_entrance_config, global_game_config_cache.res_config);
+    try @import("../ActivitySchedule.zig").validate(&global_game_config_cache.activity_config, next.activity_schedules);
     global_game_config_cache.game_config.deinit();
-    global_game_config_cache.game_config = try loadConfig(GameConfig.GameConfig, GameConfig.parseConfig, global_main_allocator, "config.json");
+    global_game_config_cache.game_config = next;
+    if (global_game_config_cache.grid_fight_config) |*config| {
+        config.bootstrap.?.test_mode = next.grid_fight_test_mode;
+    }
 }
 pub fn loadConfig(
     comptime ConfigType: type,
@@ -193,16 +242,48 @@ pub fn loadConfig(
     allocator: Allocator,
     filename: []const u8,
 ) anyerror!ConfigType {
-    const file = try std.fs.cwd().openFile(filename, .{});
+    const ResourceCache = @import("../data/resource_cache.zig");
+    const live_config = ConfigType == GameConfig.GameConfig;
+    if (comptime !live_config) {
+        if (ResourceCache.read(ConfigType, allocator, filename) catch null) |cached| return cached;
+    }
+    const file = if (comptime live_config)
+        try std.fs.cwd().openFile(filename, .{})
+    else
+        try ResourceCache.openSource(filename);
     defer file.close();
-
-    const file_size = try file.getEndPos();
-    const buffer = try file.readToEndAlloc(allocator, file_size);
+    const buffer = try file.readToEndAlloc(allocator, try file.getEndPos());
     defer allocator.free(buffer);
 
     var json_tree = try std.json.parseFromSlice(std.json.Value, allocator, buffer, .{});
     defer json_tree.deinit();
 
     const root = json_tree.value;
-    return try parseFn(root, allocator);
+    const result = try parseFn(root, allocator);
+    if (comptime !live_config) {
+        ResourceCache.write(ConfigType, filename, result) catch |err|
+            std.log.warn("Could not write resource cache for {s}: {s}", .{ filename, @errorName(err) });
+    }
+    return result;
+}
+
+pub fn validateSceneSpawn(value: @import("../SceneSpawn.zig"), entrances: MiscConfig.MapEntranceConfig, resources: ResConfig.SceneConfig) !void {
+    try value.validate();
+    var valid_entry = false;
+    for (entrances.map_entrance_config.items) |entry| {
+        if (entry.id == value.entry_id and entry.plane_id == value.plane_id and entry.floor_id == value.floor_id) {
+            valid_entry = true;
+            break;
+        }
+    }
+    if (!valid_entry) return error.InvalidSceneSpawnEntry;
+    for (resources.scene_config.items) |row| {
+        if (row.planeID != value.plane_id or row.entryID != value.entry_id) continue;
+        // validate() requires explicit position and rotation for entry-default spawns.
+        if (value.teleport_id == 0) return;
+        for (row.teleports.items) |anchor| {
+            if (anchor.teleportId == value.teleport_id) return;
+        }
+    }
+    return error.InvalidSceneSpawnTeleport;
 }
